@@ -943,6 +943,19 @@
                 console.warn("CMS listener warning:", error.message);
             });
 
+            // Lắng nghe thời gian thực: Từng mẫu ảnh trong Bộ Sưu Tập Tác Phẩm (tách riêng tránh vượt 1MB)
+            const galleryCol = collection(db, 'artifacts', appId, 'public', 'data', 'gallery_items');
+            onSnapshot(galleryCol, (snapshot) => {
+                snapshot.forEach((docSnap) => {
+                    const idx = parseInt(docSnap.id.replace('item_', ''), 10);
+                    if (!isNaN(idx) && typeof window.applyCloudGalleryItem === 'function') {
+                        window.applyCloudGalleryItem(idx, docSnap.data());
+                    }
+                });
+            }, (error) => {
+                console.warn("Gallery listener warning:", error.message);
+            });
+
             // Lắng nghe thời gian thực: Thông tin liên hệ
             const contactDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'cms', 'contact_info');
             onSnapshot(contactDocRef, (docSnap) => {
@@ -1011,6 +1024,17 @@
             }
         };
 
+        window.cloudSaveGalleryItem = async function(idx, itemData) {
+            try {
+                const itemDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'gallery_items', `item_${idx}`);
+                await setDoc(itemDocRef, itemData);
+                return true;
+            } catch (e) {
+                console.error("Save gallery item error:", e);
+                return false;
+            }
+        };
+
         window.cloudSaveContact = async function(cfg) {
             try {
                 const contactDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'cms', 'contact_info');
@@ -1038,6 +1062,9 @@
                 await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'cms', 'main_content'));
                 await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'cms', 'contact_info'));
                 await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'cms', 'hero_poster'));
+                for (let i = 0; i < 6; i++) {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'gallery_items', `item_${i}`));
+                }
             } catch (e) {
                 console.error("Reset cloud error:", e);
             }
@@ -2102,14 +2129,16 @@
         async function uploadGalleryItemImage(e, idx) {
             const file = e.target.files && e.target.files[0];
             if (!file) return;
-            showToast(`Đang tải ảnh mẫu #${idx + 1} lên hệ thống...`);
+            showToast(`Đang tối ưu & tải ảnh mẫu #${idx + 1} lên mây...`);
             try {
-                const compressedDataUrl = await compressImageFile(file, 900, 0.8);
+                const compressedDataUrl = await compressImageFile(file, 760, 0.75);
                 GALLERY_ITEMS[idx].customImg = compressedDataUrl;
-                await saveCustomCmsState();
+                const saved = await saveSingleGalleryItemToCloud(idx);
                 renderGallery(currentGalleryFilter);
                 renderAdminGalleryEditor();
-                showToast(`Đã đồng bộ ảnh mẫu #${idx + 1}!`);
+                showToast(saved
+                    ? `Đã lưu vĩnh viễn ảnh mẫu #${idx + 1}!`
+                    : `Lỗi lưu ảnh mẫu #${idx + 1}, vui lòng kiểm tra quyền Firestore.`);
             } catch (err) {
                 showToast('Lỗi tải ảnh, vui lòng thử lại.');
             }
@@ -2127,10 +2156,37 @@
                 GALLERY_ITEMS[idx].sub_vi = sVi;
                 GALLERY_ITEMS[idx].sub_en = await autoTranslateViToEn(sVi);
             }
-            await saveCustomCmsState();
+            const saved = await saveSingleGalleryItemToCloud(idx);
             renderGallery(currentGalleryFilter);
-            showToast(`Đã đồng bộ tiêu đề mẫu #${idx + 1} (VI & EN)!`);
+            showToast(saved
+                ? `Đã lưu vĩnh viễn mẫu #${idx + 1} (VI & EN)!`
+                : `Lỗi lưu dữ liệu mẫu #${idx + 1}.`);
         }
+
+        async function saveSingleGalleryItemToCloud(idx) {
+            const g = GALLERY_ITEMS[idx];
+            if (!g || typeof window.cloudSaveGalleryItem !== 'function') return false;
+            return await window.cloudSaveGalleryItem(idx, {
+                title_vi: g.title_vi,
+                title_en: g.title_en,
+                sub_vi: g.sub_vi,
+                sub_en: g.sub_en,
+                customImg: g.customImg || null,
+                updatedAt: Date.now()
+            });
+        }
+
+        function applyCloudGalleryItem(idx, g) {
+            if (!g || !GALLERY_ITEMS[idx]) return;
+            GALLERY_ITEMS[idx].title_vi = g.title_vi || GALLERY_ITEMS[idx].title_vi;
+            GALLERY_ITEMS[idx].title_en = g.title_en || GALLERY_ITEMS[idx].title_en;
+            GALLERY_ITEMS[idx].sub_vi = g.sub_vi || GALLERY_ITEMS[idx].sub_vi;
+            GALLERY_ITEMS[idx].sub_en = g.sub_en || GALLERY_ITEMS[idx].sub_en;
+            if (g.customImg) GALLERY_ITEMS[idx].customImg = g.customImg;
+            renderGallery(currentGalleryFilter);
+            if (isAdminAuthenticated) renderAdminGalleryEditor();
+        }
+        window.applyCloudGalleryItem = applyCloudGalleryItem;
 
         async function saveAdminTexts() {
             const btn = document.getElementById('btn-save-texts');
@@ -2389,19 +2445,12 @@
                 services: SERVICES_DATA,
                 reviews: REVIEWS_DATA,
                 slots: AVAILABLE_SLOTS,
-                timeline: TIMELINE_POSTS,
-                gallery: GALLERY_ITEMS.map(g => ({
-                    title_vi: g.title_vi,
-                    title_en: g.title_en,
-                    sub_vi: g.sub_vi,
-                    sub_en: g.sub_en,
-                    customImg: g.customImg || null
-                }))
+                timeline: TIMELINE_POSTS
             };
             if (typeof window.cloudSaveCms === 'function') {
                 const ok = await window.cloudSaveCms(payload);
                 if (!ok) {
-                    showToast('Lưu dữ liệu thất bại, vui lòng kiểm tra kết nối mạng.');
+                    showToast('Lưu dữ liệu thất bại, vui lòng kiểm tra dung lượng ảnh hoặc kết nối mạng.');
                 }
             }
         }
@@ -2423,17 +2472,6 @@
             }
             if (parsed.timeline && Array.isArray(parsed.timeline)) {
                 TIMELINE_POSTS = parsed.timeline;
-            }
-            if (parsed.gallery && Array.isArray(parsed.gallery)) {
-                parsed.gallery.forEach((g, idx) => {
-                    if (GALLERY_ITEMS[idx]) {
-                        GALLERY_ITEMS[idx].title_vi = g.title_vi || GALLERY_ITEMS[idx].title_vi;
-                        GALLERY_ITEMS[idx].title_en = g.title_en || GALLERY_ITEMS[idx].title_en;
-                        GALLERY_ITEMS[idx].sub_vi = g.sub_vi || GALLERY_ITEMS[idx].sub_vi;
-                        GALLERY_ITEMS[idx].sub_en = g.sub_en || GALLERY_ITEMS[idx].sub_en;
-                        if (g.customImg) GALLERY_ITEMS[idx].customImg = g.customImg;
-                    }
-                });
             }
             setLanguage(currentLang);
         }
