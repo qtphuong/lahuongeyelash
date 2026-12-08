@@ -71,6 +71,7 @@
                 <a href="#home" data-nav="home" onclick="navigateTo('home'); return false;" data-i18n="nav_home" class="text-black font-bold transition-colors py-2">Trang Chủ</a>
                 <a href="#services" data-nav="services" onclick="navigateTo('services'); return false;" data-i18n="nav_services" class="text-neutral-500 hover:text-black transition-colors py-2">Dịch Vụ & Khóa Học</a>
                 <a href="#gallery" data-nav="gallery" onclick="navigateTo('gallery'); return false;" data-i18n="nav_gallery" class="text-neutral-500 hover:text-black transition-colors py-2">Tác Phẩm</a>
+                <a href="#timeline" data-nav="timeline" onclick="navigateTo('timeline'); return false;" data-i18n="nav_timeline" class="text-neutral-500 hover:text-black transition-colors py-2">Bảng Tin & Lịch Trống</a>
                 <a href="#about" data-nav="about" onclick="navigateTo('about'); return false;" data-i18n="nav_about" class="text-neutral-500 hover:text-black transition-colors py-2">Giới Thiệu</a>
                 <a href="#reviews" data-nav="reviews" onclick="navigateTo('reviews'); return false;" data-i18n="nav_reviews" class="text-neutral-500 hover:text-black transition-colors py-2">Đánh Giá</a>
             </nav>
@@ -105,6 +106,7 @@
                 <a href="#home" data-nav="home" onclick="navigateTo('home'); return false;" data-i18n="nav_home" class="px-6 py-4 text-black hover:bg-neutral-50">Trang Chủ</a>
                 <a href="#services" data-nav="services" onclick="navigateTo('services'); return false;" data-i18n="nav_services" class="px-6 py-4 text-neutral-600 hover:bg-neutral-50">Dịch Vụ & Khóa Học</a>
                 <a href="#gallery" data-nav="gallery" onclick="navigateTo('gallery'); return false;" data-i18n="nav_gallery" class="px-6 py-4 text-neutral-600 hover:bg-neutral-50">Tác Phẩm</a>
+                <a href="#timeline" data-nav="timeline" onclick="navigateTo('timeline'); return false;" data-i18n="nav_timeline" class="px-6 py-4 text-neutral-600 hover:bg-neutral-50">Bảng Tin & Lịch Trống</a>
                 <a href="#about" data-nav="about" onclick="navigateTo('about'); return false;" data-i18n="nav_about" class="px-6 py-4 text-neutral-600 hover:bg-neutral-50">Giới Thiệu</a>
                 <a href="#reviews" data-nav="reviews" onclick="navigateTo('reviews'); return false;" data-i18n="nav_reviews" class="px-6 py-4 text-neutral-600 hover:bg-neutral-50">Đánh Giá</a>
                 <a href="#book" data-nav="book" onclick="navigateTo('book'); return false;" data-i18n="nav_book" class="px-6 py-4 text-black bg-neutral-100 font-bold">Book Now</a>
@@ -440,6 +442,51 @@
         </section>
 
         <!-- =================================================================
+             3B. TIMELINE: BẢNG TIN BLOG, HỌC VIÊN & LỊCH CÒN TRỐNG
+        ================================================================== -->
+        <section id="page-timeline" class="page-section hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <p data-i18n="timeline_kicker" class="text-[11px] font-bold tracking-[0.24em] uppercase text-neutral-400 mb-2">STUDIO JOURNAL & LIVE SLOTS</p>
+                    <h2 data-i18n="timeline_title" class="font-serif text-3xl sm:text-5xl font-semibold text-black mb-3">Bảng Tin & Lịch Còn Trống</h2>
+                    <p data-i18n="timeline_sub" class="text-xs sm:text-sm text-neutral-500">Cập nhật khung giờ còn trống trong ngày, khoảnh khắc học viên tốt nghiệp & bí quyết chăm sóc mi từ La Hương.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Cột Trái (5 cột): Bảng Lịch Còn Trống Hôm Nay / Tuần Này -->
+                    <div class="lg:col-span-5 lg:sticky lg:top-24 rounded-3xl border border-black/15 bg-neutral-50 p-6 sm:p-8 space-y-5">
+                        <div class="flex items-center justify-between border-b border-black/10 pb-4">
+                            <div>
+                                <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full mb-1.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span> Live Availability
+                                </span>
+                                <h3 data-i18n="slots_heading" class="font-serif text-2xl font-bold text-black">Khung Giờ Còn Trống</h3>
+                            </div>
+                            <i data-lucide="calendar-clock" class="w-6 h-6 text-black"></i>
+                        </div>
+
+                        <div id="timeline-slots-list" class="space-y-4"></div>
+
+                        <button type="button" onclick="navigateTo('book')" data-i18n="slots_book_cta" class="w-full py-3.5 rounded-full bg-black text-white hover:bg-neutral-800 text-xs font-bold uppercase tracking-wider transition-all">
+                            Giữ Chỗ Khung Giờ Trống Ngay
+                        </button>
+                    </div>
+
+                    <!-- Cột Phải (7 cột): Dòng Thời Gian Blog & Học Viên Chốt Khóa -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" data-tlfilter="all" onclick="filterTimeline('all')" class="tl-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-black text-white transition-all">Tất Cả Bài Đăng</button>
+                            <button type="button" data-tlfilter="student" onclick="filterTimeline('student')" class="tl-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-neutral-100 text-neutral-600 hover:text-black transition-all">🎓 Học Viên Chốt Khóa</button>
+                            <button type="button" data-tlfilter="blog" onclick="filterTimeline('blog')" class="tl-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-neutral-100 text-neutral-600 hover:text-black transition-all">✍️ Blog & Chia Sẻ</button>
+                        </div>
+
+                        <div id="timeline-posts-feed" class="relative pl-6 border-l border-black/15 space-y-8"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
              4. GIỚI THIỆU (ABOUT)
         ================================================================== -->
         <section id="page-about" class="page-section hidden">
@@ -678,6 +725,9 @@
                         <button type="button" data-admtab="texts" onclick="switchAdminTab('texts')" class="adm-tab-btn px-4 py-2 rounded-full text-xs font-bold bg-neutral-100 text-neutral-600">
                             Sửa Chữ & Feedback
                         </button>
+                        <button type="button" data-admtab="timeline" onclick="switchAdminTab('timeline')" class="adm-tab-btn px-4 py-2 rounded-full text-xs font-bold bg-neutral-100 text-neutral-600">
+                            Timeline & Lịch Rảnh
+                        </button>
                         <button type="button" data-admtab="prices" onclick="switchAdminTab('prices')" class="adm-tab-btn px-4 py-2 rounded-full text-xs font-bold bg-neutral-100 text-neutral-600">
                             Bảng Giá & Liên Hệ
                         </button>
@@ -741,6 +791,34 @@
                                 </button>
                             </div>
                             <div id="admin-reviews-editor-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3B: Quản lý Timeline (Blog, Học viên chốt khóa & Lịch còn rảnh) -->
+                    <div id="adm-panel-timeline" class="adm-panel hidden space-y-8">
+                        <!-- Phần 1: Cập nhật Lịch Còn Rảnh -->
+                        <div class="rounded-2xl border border-black/15 p-5 bg-neutral-50 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-bold text-sm text-black">1. Cập Nhật Lịch Còn Rảnh Cho Khách Đặt</h4>
+                                <button type="button" onclick="addAdminSlotRow()" class="px-3 py-1.5 rounded-full bg-black text-white text-xs font-semibold hover:bg-neutral-800">
+                                    + Thêm Ngày Mới
+                                </button>
+                            </div>
+                            <div id="admin-slots-editor-list" class="space-y-3"></div>
+                            <button type="button" onclick="saveAdminSlots()" class="px-5 py-2.5 rounded-full bg-black text-white text-xs font-bold uppercase">
+                                Lưu & Đồng Bộ Lịch Còn Trống
+                            </button>
+                        </div>
+
+                        <!-- Phần 2: Đăng bài Blog / Học viên chốt khóa lên Timeline -->
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-bold text-sm text-black">2. Đăng Bài Blog / Học Viên Chốt Khóa (Tự Dịch Sang EN)</h4>
+                                <button type="button" onclick="addAdminTimelinePost()" class="px-3.5 py-1.5 rounded-full bg-neutral-900 text-white text-xs font-semibold hover:bg-black">
+                                    + Đăng Bài Mới
+                                </button>
+                            </div>
+                            <div id="admin-timeline-editor-list" class="space-y-4"></div>
                         </div>
                     </div>
 
@@ -975,6 +1053,7 @@
         let currentLang = 'vi';
         let currentTier = 'specialist';
         let currentGalleryFilter = 'all';
+        let currentTimelineFilter = 'all';
         let lastBookingText = '';
         window.cloudBookings = window.cloudBookings || [];
         window.cachedContactCfg = {};
@@ -1063,6 +1142,7 @@
                 nav_home: 'Trang Chủ',
                 nav_services: 'Dịch Vụ & Khóa Học',
                 nav_gallery: 'Tác Phẩm',
+                nav_timeline: 'Bảng Tin & Lịch Trống',
                 nav_about: 'Giới Thiệu',
                 nav_reviews: 'Đánh Giá',
                 nav_book: 'Book Now',
@@ -1080,6 +1160,11 @@
                 tier_master_desc: 'Trực tiếp thiết kế & thực hiện (+100K/bộ)',
                 gallery_kicker: 'BỘ SƯU TẬP TÁC PHẨM',
                 gallery_title: 'Các Dáng Mi Thiết Kế Nổi Bật',
+                timeline_kicker: 'STUDIO JOURNAL & LIVE SLOTS',
+                timeline_title: 'Bảng Tin & Lịch Còn Trống',
+                timeline_sub: 'Cập nhật khung giờ còn trống trong ngày, khoảnh khắc học viên chốt khóa học & bí quyết chăm sóc mi từ La Hương.',
+                slots_heading: 'Khung Giờ Còn Trống',
+                slots_book_cta: 'Giữ Chỗ Khung Giờ Trống Ngay',
                 about_kicker: 'VỀ LA HƯƠNG LASHROOM',
                 about_title: 'Nâng Tầm Vẻ Đẹp Đôi Mắt Của Bạn',
                 about_desc: 'Tại La Hương Eyelash Extension, mỗi bộ mi là một tác phẩm được đo ni đóng giày riêng theo tỷ lệ khuôn mặt và dáng mắt của từng khách hàng. Sử dụng chất liệu sợi mi cao cấp siêu nhẹ, keo nối chuẩn an toàn không cay cộm và bền đẹp từ 4–6 tuần.',
@@ -1092,6 +1177,7 @@
                 nav_home: 'Home',
                 nav_services: 'Services & Courses',
                 nav_gallery: 'Our Gallery',
+                nav_timeline: 'Journal & Slots',
                 nav_about: 'About Us',
                 nav_reviews: 'Reviews',
                 nav_book: 'Book Now',
@@ -1109,6 +1195,11 @@
                 tier_master_desc: 'Directly styled by Master (+100K/set)',
                 gallery_kicker: 'OUR PORTFOLIO',
                 gallery_title: 'Signature Lash Designs',
+                timeline_kicker: 'STUDIO JOURNAL & LIVE SLOTS',
+                timeline_title: 'Studio Updates & Available Slots',
+                timeline_sub: 'Real-time open appointment slots, student enrollment highlights & lash care tips from La Huong.',
+                slots_heading: 'Available Time Slots',
+                slots_book_cta: 'Reserve an Open Slot Now',
                 about_kicker: 'ABOUT LA HUONG LASHROOM',
                 about_title: 'Elevate Your Natural Eye Beauty',
                 about_desc: 'At La Huong Eyelash Extension, every lash set is custom-mapped to complement your unique facial proportions and eye shape. Using ultra-lightweight premium fibers and gentle, safe adhesives for 4–6 weeks of effortless retention.',
@@ -1310,79 +1401,154 @@
             }
         ];
 
-        function renderReviews() {
-            const grid = document.getElementById('reviews-grid');
-            if (!grid) return;
-            grid.innerHTML = REVIEWS_DATA.map(rev => {
-                const starsStr = '★'.repeat(rev.stars || 5) + '☆'.repeat(Math.max(0, 5 - (rev.stars || 5)));
-                const text = currentLang === 'vi' ? (rev.text_vi || '') : (rev.text_en || rev.text_vi || '');
-                const author = currentLang === 'vi' ? (rev.author_vi || '') : (rev.author_en || rev.author_vi || '');
-                const imgHtml = rev.img
-                    ? `<div class="mb-4 rounded-2xl overflow-hidden border border-black/10 bg-white"><img src="${rev.img}" alt="Feedback khách hàng La Hương" class="w-full h-auto max-h-80 object-cover block"></div>`
-                    : '';
-                const textHtml = text
-                    ? `<p class="text-sm text-neutral-700 leading-relaxed mb-5">"${text}"</p>`
-                    : '';
-                return `
-                    <div class="rounded-3xl border border-black/10 bg-neutral-50 p-6 sm:p-7 flex flex-col justify-between">
-                        <div>
-                            <p class="text-sm text-black font-bold mb-3 tracking-wider">${starsStr}</p>
-                            ${imgHtml}
-                            ${textHtml}
+        // Dữ liệu Lịch Còn Trống (Available Slots)
+        let AVAILABLE_SLOTS = [
+            {
+                day_vi: 'Hôm Nay',
+                day_en: 'Today',
+                slots: '10:30 • 14:00 • 16:30 • 19:00',
+                note_vi: 'Còn trống cả lịch Master La Hương & Chuyên Viên',
+                note_en: 'Open slots for both Master La Huong & Stylists'
+            },
+            {
+                day_vi: 'Ngày Mai',
+                day_en: 'Tomorrow',
+                slots: '09:30 • 11:00 • 15:00 • 18:30',
+                note_vi: 'Ưu tiên đặt trước khung giờ chiều tối',
+                note_en: 'Advance booking recommended for evening slots'
+            }
+        ];
+
+        // Dữ liệu Timeline: Bài Blog & Học Viên Chốt Khóa Học
+        let TIMELINE_POSTS = [
+            {
+                type: 'student',
+                date: 'Hôm nay',
+                title_vi: 'Chúc mừng bạn Ngọc Ánh chính thức chốt Khóa Học Tổng Hợp (2–3 tháng)',
+                title_en: 'Congratulations Ngoc Anh on enrolling in our Comprehensive Lash Course (2–3 months)',
+                content_vi: 'Cảm ơn Ánh đã tin tưởng lựa chọn Học Viện La Hương để bắt đầu hành trình trở thành chuyên viên nối mi thiết kế chuyên nghiệp. Khóa học kèm full bộ đồ nghề chuẩn và bảo hành tay nghề 1 năm!',
+                content_en: 'Thank you Anh for trusting La Huong Academy to begin your journey as a professional lash designer. Includes full starter kit and 1-year mentorship support!'
+            },
+            {
+                type: 'blog',
+                date: 'Mới cập nhật',
+                title_vi: 'Bí quyết giữ mi thiết kế bền đẹp suốt 5–6 tuần không rụng chân',
+                title_en: 'Secrets to keeping designer lashes flawless for 5–6 weeks',
+                content_vi: 'Trong 24 giờ đầu sau khi nối mi, bạn nên tránh để mi tiếp xúc trực tiếp với nước nóng hoặc hơi xông mặt. Chải mi nhẹ nhàng mỗi sáng bằng cọ chuyên dụng để giữ form trụ Douyin luôn tơi bay.',
+                content_en: 'For the first 24 hours after application, avoid hot water or facial steam. Gently brush your lashes every morning with a clean spoolie to keep Douyin spikes crisp and airy.'
+            }
+        ];
+
+        function renderTimeline() {
+            const slotsBox = document.getElementById('timeline-slots-list');
+            if (slotsBox) {
+                slotsBox.innerHTML = AVAILABLE_SLOTS.map(item => {
+                    const day = currentLang === 'vi' ? (item.day_vi || '') : (item.day_en || item.day_vi || '');
+                    const note = currentLang === 'vi' ? (item.note_vi || '') : (item.note_en || item.note_vi || '');
+                    const slotChips = (item.slots || '').split(/[•,|]/).map(s => s.trim()).filter(Boolean);
+                    return `
+                        <div class="rounded-2xl bg-white border border-black/10 p-4 space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-sm text-black">${day}</span>
+                                <span class="text-[11px] font-semibold text-neutral-500">${slotChips.length} khung giờ</span>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${slotChips.map(t => `
+                                    <button type="button" onclick="quickBookSlot('${t.replace(/'/g, "\\'")}')" class="px-3 py-1 rounded-full bg-neutral-100 hover:bg-black hover:text-white text-xs font-bold text-black transition-colors">
+                                        ${t}
+                                    </button>
+                                `).join('')}
+                            </div>
+                            ${note ? `<p class="text-[11px] text-neutral-500">${note}</p>` : ''}
                         </div>
-                        <p class="text-xs font-bold uppercase tracking-wider text-black mt-2">${author}</p>
-                    </div>
-                `;
-            }).join('');
-        }
-        window.renderReviews = renderReviews;
+                    `;
+                }).join('');
+            }
 
-        function setLanguage(lang) {
-            currentLang = lang === 'en' ? 'en' : 'vi';
-            document.documentElement.lang = currentLang;
+            const feedBox = document.getElementById('timeline-posts-feed');
+            if (feedBox) {
+                const list = currentTimelineFilter === 'all'
+                    ? TIMELINE_POSTS
+                    : TIMELINE_POSTS.filter(p => p.type === currentTimelineFilter);
 
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (I18N_DICT[currentLang] && I18N_DICT[currentLang][key]) {
-                    el.textContent = I18N_DICT[currentLang][key];
+                if (list.length === 0) {
+                    feedBox.innerHTML = `<p class="text-sm text-neutral-500 py-6">Chưa có bài đăng trong mục này.</p>`;
+                    return;
                 }
-            });
 
-            document.querySelectorAll('.lang-btn-vi').forEach(btn => {
-                btn.classList.toggle('bg-black', currentLang === 'vi');
-                btn.classList.toggle('text-white', currentLang === 'vi');
-                btn.classList.toggle('text-neutral-500', currentLang !== 'vi');
-            });
-            document.querySelectorAll('.lang-btn-en').forEach(btn => {
-                btn.classList.toggle('bg-black', currentLang === 'en');
-                btn.classList.toggle('text-white', currentLang === 'en');
-                btn.classList.toggle('text-neutral-500', currentLang !== 'en');
-            });
-
-            renderServices(currentTier);
-            renderGallery(currentGalleryFilter);
-            renderReviews();
+                feedBox.innerHTML = list.map(post => {
+                    const isStudent = post.type === 'student';
+                    const badgeLabel = isStudent
+                        ? (currentLang === 'vi' ? '🎓 Học Viên Chốt Khóa' : '🎓 Student Enrollment')
+                        : (currentLang === 'vi' ? '✍️ Blog & Chia Sẻ' : '✍️ Studio Blog');
+                    const title = currentLang === 'vi' ? (post.title_vi || '') : (post.title_en || post.title_vi || '');
+                    const content = currentLang === 'vi' ? (post.content_vi || '') : (post.content_en || post.content_vi || '');
+                    const imgHtml = post.img
+                        ? `<div class="my-4 rounded-2xl overflow-hidden border border-black/10 bg-neutral-100"><img src="${post.img}" alt="${title}" class="w-full h-auto max-h-96 object-cover block"></div>`
+                        : '';
+                    return `
+                        <article class="relative rounded-3xl border border-black/10 bg-white p-6 sm:p-7 shadow-xs">
+                            <span class="absolute -left-[31px] top-7 w-3.5 h-3.5 rounded-full bg-black ring-4 ring-white"></span>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-full text-[11px] font-bold ${isStudent ? 'bg-black text-white' : 'bg-neutral-100 text-black'}">${badgeLabel}</span>
+                                <span class="text-xs font-medium text-neutral-400">${post.date || ''}</span>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-black mb-2 leading-snug">${title}</h3>
+                            ${imgHtml}
+                            <p class="text-sm text-neutral-600 leading-relaxed whitespace-pre-line">${content}</p>
+                        </article>
+                    `;
+                }).join('');
+            }
         }
-        window.setLanguage = setLanguage;
+        window.renderTimeline = renderTimeline;
 
-        function navigateTo(pageId) {
-            const pages = document.querySelectorAll('.page-section');
-            pages.forEach(sec => {
-                if (sec.id === `page-${pageId}` || sec.id === pageId) {
-                    sec.classList.remove('hidden');
-                } else {
-                    sec.classList.add('hidden');
+        function filterTimeline(type) {
+            currentTimelineFilter = type || 'all';
+            document.querySelectorAll('.tl-filter-btn').forEach(btn => {
+                const isActive = btn.getAttribute('data-tlfilter') === currentTimelineFilter;
+                btn.className = isActive
+                    ? 'tl-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-black text-white transition-all'
+                    : 'tl-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-neutral-100 text-neutral-600 hover:text-black transition-all';
+            });
+            renderTimeline();
+        }
+        window.filterTimeline = filterTimeline;
+
+        function quickBookSlot(timeStr) {
+            navigateTo('book');
+            const timeSel = document.getElementById('booking-time');
+            if (timeSel) {
+                for (let i = 0; i < timeSel.options.length; i++) {
+                    if (timeSel.options[i].value === timeStr) {
+                        timeSel.selectedIndex = i;
+                        return;
+                    }
                 }
+                const opt = document.createElement('option');
+                opt.value = timeStr;
+                opt.textContent = timeStr;
+                timeSel.insertBefore(opt, timeSel.firstChild);
+                timeSel.selectedIndex = 0;
+            }
+        }
+        window.quickBookSlot = quickBookSlot;
+
+        function navigateTo(pageName) {
+            document.querySelectorAll('.page-section').forEach(sec => {
+                sec.classList.toggle('hidden', sec.id !== `page-${pageName}`);
             });
 
             document.querySelectorAll('[data-nav]').forEach(link => {
-                const target = link.getAttribute('data-nav');
-                if (target === pageId) {
-                    link.classList.add('text-black', 'font-bold');
-                    link.classList.remove('text-neutral-500');
-                } else {
-                    link.classList.remove('text-black', 'font-bold');
-                    link.classList.add('text-neutral-500');
+                const isTarget = link.getAttribute('data-nav') === pageName;
+                if (link.closest('header')) {
+                    link.className = isTarget
+                        ? 'text-black font-bold transition-colors py-2'
+                        : 'text-neutral-500 hover:text-black transition-colors py-2';
+                } else if (link.closest('#mobile-menu-drawer')) {
+                    link.className = isTarget
+                        ? 'px-6 py-4 text-black bg-neutral-100 font-bold'
+                        : 'px-6 py-4 text-neutral-600 hover:bg-neutral-50';
                 }
             });
 
@@ -1391,20 +1557,21 @@
         }
         window.navigateTo = navigateTo;
 
-        function switchServiceMainTab(tabName) {
-            const lashBox = document.getElementById('subtab-lash-content');
-            const courseBox = document.getElementById('subtab-course-content');
+        function switchServiceMainTab(tab) {
+            const lashContent = document.getElementById('subtab-lash-content');
+            const courseContent = document.getElementById('subtab-course-content');
             const btnLash = document.getElementById('btn-subtab-lash');
             const btnCourse = document.getElementById('btn-subtab-course');
+            if (!lashContent || !courseContent) return;
 
-            if (tabName === 'courses') {
-                if (lashBox) lashBox.classList.add('hidden');
-                if (courseBox) courseBox.classList.remove('hidden');
+            if (tab === 'courses') {
+                lashContent.classList.add('hidden');
+                courseContent.classList.remove('hidden');
                 if (btnCourse) btnCourse.className = 'px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-black text-white transition-all';
                 if (btnLash) btnLash.className = 'px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-neutral-100 text-neutral-600 hover:text-black transition-all';
             } else {
-                if (courseBox) courseBox.classList.add('hidden');
-                if (lashBox) lashBox.classList.remove('hidden');
+                courseContent.classList.add('hidden');
+                lashContent.classList.remove('hidden');
                 if (btnLash) btnLash.className = 'px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-black text-white transition-all';
                 if (btnCourse) btnCourse.className = 'px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-neutral-100 text-neutral-600 hover:text-black transition-all';
             }
@@ -1412,35 +1579,33 @@
         window.switchServiceMainTab = switchServiceMainTab;
 
         function switchPriceTier(tier) {
-            currentTier = tier === 'master' ? 'master' : 'specialist';
+            currentTier = tier;
             const btnSpec = document.getElementById('tier-btn-specialist');
             const btnMaster = document.getElementById('tier-btn-master');
-            if (btnSpec && btnMaster) {
-                if (currentTier === 'master') {
-                    btnMaster.className = 'p-4 sm:p-5 rounded-2xl border-2 border-black bg-black text-white text-left transition-all cursor-pointer';
-                    btnSpec.className = 'p-4 sm:p-5 rounded-2xl border border-black/15 bg-white text-black hover:border-black transition-all text-left cursor-pointer';
-                } else {
-                    btnSpec.className = 'p-4 sm:p-5 rounded-2xl border-2 border-black bg-black text-white text-left transition-all cursor-pointer';
-                    btnMaster.className = 'p-4 sm:p-5 rounded-2xl border border-black/15 bg-white text-black hover:border-black transition-all text-left cursor-pointer';
-                }
+            if (tier === 'master') {
+                if (btnMaster) btnMaster.className = 'p-4 sm:p-5 rounded-2xl border-2 border-black bg-black text-white text-left transition-all cursor-pointer';
+                if (btnSpec) btnSpec.className = 'p-4 sm:p-5 rounded-2xl border border-black/15 bg-white text-black hover:border-black transition-all text-left cursor-pointer';
+            } else {
+                if (btnSpec) btnSpec.className = 'p-4 sm:p-5 rounded-2xl border-2 border-black bg-black text-white text-left transition-all cursor-pointer';
+                if (btnMaster) btnMaster.className = 'p-4 sm:p-5 rounded-2xl border border-black/15 bg-white text-black hover:border-black transition-all text-left cursor-pointer';
             }
-            renderServices(currentTier);
+            renderServices(tier);
         }
         window.switchPriceTier = switchPriceTier;
 
         function renderServices(tier = 'specialist') {
-            const container = document.getElementById('services-grid');
-            if (!container) return;
+            const grid = document.getElementById('services-grid');
+            if (!grid) return;
             const list = SERVICES_DATA[tier] || SERVICES_DATA.specialist;
-            const bookLabel = currentLang === 'vi' ? 'Đặt Lịch Mẫu Này' : 'Book This Set';
+            const bookLabel = currentLang === 'vi' ? 'Đặt Lịch Chất Liệu Này' : 'Book This Lash Material';
 
-            container.innerHTML = list.map((item) => {
+            grid.innerHTML = list.map(item => {
                 const name = currentLang === 'vi' ? item.name_vi : item.name_en;
                 const dur = currentLang === 'vi' ? item.duration_vi : item.duration_en;
                 const desc = currentLang === 'vi' ? item.desc_vi : item.desc_en;
-                const safeServiceVal = `${name} (${item.price})`.replace(/'/g, "\\'");
+                const safeServiceVal = `${item.name_vi} (${item.price})`.replace(/'/g, "\\'");
                 return `
-                    <div class="rounded-3xl border border-black/10 bg-white p-6 sm:p-7 flex flex-col justify-between hover:border-black/40 hover:shadow-lg transition-all">
+                    <div class="rounded-3xl border border-black/15 bg-white p-6 sm:p-7 flex flex-col justify-between hover:border-black hover:shadow-md transition-all">
                         <div>
                             <div class="flex items-start justify-between gap-3 mb-3">
                                 <h3 class="font-serif text-xl sm:text-2xl font-semibold text-black">${name}</h3>
@@ -1990,62 +2155,241 @@
             }
             showToast('Đã đồng bộ Tiếng Việt & tự động dịch xong bản Tiếng Anh!');
         }
+        function renderReviews() {
+            const grid = document.getElementById('reviews-grid');
+            if (!grid) return;
+            grid.innerHTML = REVIEWS_DATA.map(rev => {
+                const starsCount = Math.max(1, Math.min(5, rev.stars || 5));
+                const starsStr = '★'.repeat(starsCount) + '☆'.repeat(5 - starsCount);
+                const text = currentLang === 'vi' ? (rev.text_vi || '') : (rev.text_en || rev.text_vi || '');
+                const author = currentLang === 'vi' ? (rev.author_vi || '') : (rev.author_en || rev.author_vi || '');
+                const imgHtml = rev.img
+                    ? `<div class="mb-4 rounded-2xl overflow-hidden border border-black/10 bg-neutral-100"><img src="${rev.img}" alt="Client Feedback" class="w-full h-56 object-cover block"></div>`
+                    : '';
+                return `
+                    <div class="rounded-3xl border border-black/10 bg-white p-6 sm:p-8 flex flex-col justify-between shadow-xs">
+                        <div>
+                            <div class="text-sm font-bold tracking-widest text-black mb-3">${starsStr}</div>
+                            ${imgHtml}
+                            ${text ? `<p class="text-sm text-neutral-700 leading-relaxed italic mb-5">“${text}”</p>` : ''}
+                        </div>
+                        <p class="text-xs font-bold uppercase tracking-wider text-neutral-500 pt-3 border-t border-black/10">— ${author}</p>
+                    </div>
+                `;
+            }).join('');
+        }
+        window.renderReviews = renderReviews;
 
-        function loadAdminContactInputs() {
-            const cfg = window.cachedContactCfg || {};
-            document.getElementById('adm-cfg-phone').value = cfg.phone || '0366328128';
-            document.getElementById('adm-cfg-address').value = cfg.address || '102 Ngõ 72 Nguyễn Chí Thanh, Đống Đa, Hà Nội';
-            document.getElementById('adm-cfg-fb').value = cfg.fb || 'https://www.facebook.com/la.huong.782750';
-            document.getElementById('adm-cfg-tiktok').value = cfg.tiktok || 'https://www.tiktok.com/@noimidep.hanoi';
+        function setLanguage(lang) {
+            currentLang = lang === 'en' ? 'en' : 'vi';
+            const btnVi = document.querySelectorAll('.lang-btn-vi');
+            const btnEn = document.querySelectorAll('.lang-btn-en');
+
+            btnVi.forEach(btn => {
+                btn.className = currentLang === 'vi'
+                    ? 'lang-btn-vi px-2.5 py-1 rounded-full text-[11px] font-bold bg-black text-white transition-all'
+                    : 'lang-btn-vi px-2.5 py-1 rounded-full text-[11px] font-bold text-neutral-500 hover:text-black transition-all';
+            });
+            btnEn.forEach(btn => {
+                btn.className = currentLang === 'en'
+                    ? 'lang-btn-en px-2.5 py-1 rounded-full text-[11px] font-bold bg-black text-white transition-all'
+                    : 'lang-btn-en px-2.5 py-1 rounded-full text-[11px] font-bold text-neutral-500 hover:text-black transition-all';
+            });
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (I18N_DICT[currentLang] && I18N_DICT[currentLang][key]) {
+                    el.textContent = I18N_DICT[currentLang][key];
+                }
+            });
+
+            renderServices(currentTier);
+            renderGallery(currentGalleryFilter);
+            renderTimeline();
+            renderReviews();
+        }
+        window.setLanguage = setLanguage;
+        function initAdminEditors() {
+            renderAdminBookings();
+            renderAdminGalleryEditor();
+            renderAdminTextFields();
+            renderAdminReviewsEditor();
+            renderAdminSlotsEditor();
+            renderAdminTimelineEditor();
+            loadAdminContactInputs();
+            renderAdminServiceEditor();
         }
 
-        async function saveAdminContact() {
-            const cfg = {
-                phone: document.getElementById('adm-cfg-phone').value.trim(),
-                address: document.getElementById('adm-cfg-address').value.trim(),
-                fb: document.getElementById('adm-cfg-fb').value.trim(),
-                tiktok: document.getElementById('adm-cfg-tiktok').value.trim()
+        // Quản lý Lịch Còn Trống trong Admin
+        function renderAdminSlotsEditor() {
+            const box = document.getElementById('admin-slots-editor-list');
+            if (!box) return;
+            box.innerHTML = AVAILABLE_SLOTS.map((item, idx) => `
+                <div class="rounded-2xl border border-black/15 bg-white p-4 space-y-2.5 text-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-black">Ngày #${idx + 1}</span>
+                        <button type="button" onclick="deleteAdminSlotRow(${idx})" class="text-red-600 hover:underline font-semibold">Xóa ngày</button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <input id="slot-day-vi-${idx}" type="text" value="${(item.day_vi || '').replace(/"/g, '&quot;')}" placeholder="Ngày (VD: Hôm Nay / Thứ 5 10/12)" class="px-3 py-2 rounded-xl border border-black/20 font-bold">
+                        <input id="slot-times-${idx}" type="text" value="${(item.slots || '').replace(/"/g, '&quot;')}" placeholder="Các giờ trống (VD: 09:30 • 14:00 • 17:30)" class="px-3 py-2 rounded-xl border border-black/20 font-semibold">
+                    </div>
+                    <input id="slot-note-vi-${idx}" type="text" value="${(item.note_vi || '').replace(/"/g, '&quot;')}" placeholder="Ghi chú thêm (VD: Còn trống lịch Master La Hương)" class="w-full px-3 py-2 rounded-xl border border-black/15">
+                </div>
+            `).join('');
+        }
+
+        function addAdminSlotRow() {
+            AVAILABLE_SLOTS.push({
+                day_vi: 'Ngày Mới',
+                day_en: 'Upcoming Day',
+                slots: '10:00 • 14:30 • 17:00',
+                note_vi: 'Còn trống lịch đặt trước',
+                note_en: 'Open slots available for booking'
+            });
+            renderAdminSlotsEditor();
+        }
+
+        function deleteAdminSlotRow(idx) {
+            AVAILABLE_SLOTS.splice(idx, 1);
+            renderAdminSlotsEditor();
+        }
+
+        async function saveAdminSlots() {
+            showToast('Đang lưu & đồng bộ Lịch Còn Trống...');
+            for (let i = 0; i < AVAILABLE_SLOTS.length; i++) {
+                const dayVi = document.getElementById(`slot-day-vi-${i}`).value.trim();
+                const slots = document.getElementById(`slot-times-${i}`).value.trim();
+                const noteVi = document.getElementById(`slot-note-vi-${i}`).value.trim();
+                AVAILABLE_SLOTS[i] = {
+                    day_vi: dayVi || 'Hôm nay',
+                    day_en: dayVi ? await autoTranslateViToEn(dayVi) : 'Today',
+                    slots,
+                    note_vi: noteVi,
+                    note_en: noteVi ? await autoTranslateViToEn(noteVi) : ''
+                };
+            }
+            await saveCustomCmsState();
+            renderTimeline();
+            showToast('Đã đồng bộ Lịch Còn Trống lên trang Bảng Tin!');
+        }
+
+        // Quản lý Bài Blog & Học Viên Chốt Khóa trong Admin
+        function renderAdminTimelineEditor() {
+            const box = document.getElementById('admin-timeline-editor-list');
+            if (!box) return;
+            box.innerHTML = TIMELINE_POSTS.map((post, idx) => `
+                <div class="rounded-2xl border border-black/15 bg-white p-4 space-y-3 text-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-black">Bài #${idx + 1}</span>
+                            <select id="tl-type-${idx}" class="px-2.5 py-1 rounded-lg border border-black/20 bg-neutral-50 font-semibold">
+                                <option value="student" ${post.type === 'student' ? 'selected' : ''}>🎓 Học Viên Chốt Khóa</option>
+                                <option value="blog" ${post.type === 'blog' ? 'selected' : ''}>✍️ Blog & Chia Sẻ</option>
+                            </select>
+                            <input id="tl-date-${idx}" type="text" value="${(post.date || '').replace(/"/g, '&quot;')}" placeholder="Thời gian (VD: 08/12/2026)" class="px-2.5 py-1 rounded-lg border border-black/20 w-32">
+                        </div>
+                        <button type="button" onclick="deleteAdminTimelinePost(${idx})" class="text-red-600 hover:underline font-semibold">Xóa bài</button>
+                    </div>
+
+                    <div class="rounded-xl border border-black/10 bg-neutral-50 p-2.5 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-semibold text-neutral-600">Ảnh bài viết / Ảnh học viên:</span>
+                            ${post.img ? `<button type="button" onclick="removeAdminTimelineImage(${idx})" class="text-[11px] text-red-600 hover:underline">Gỡ ảnh</button>` : ''}
+                        </div>
+                        ${post.img ? `<img src="${post.img}" class="w-full h-40 object-cover rounded-lg border border-black/10">` : ''}
+                        <input type="file" accept="image/*" onchange="uploadAdminTimelineImage(event, ${idx})" class="w-full text-[11px] file:mr-2 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:bg-black file:text-white file:font-semibold">
+                    </div>
+
+                    <input id="tl-title-vi-${idx}" type="text" value="${(post.title_vi || '').replace(/"/g, '&quot;')}" placeholder="Tiêu đề bài viết (Tiếng Việt)..." class="w-full px-3 py-2 rounded-xl border border-black/20 font-bold">
+                    <textarea id="tl-content-vi-${idx}" rows="3" placeholder="Nội dung chi tiết (Tiếng Việt)..." class="w-full px-3 py-2 rounded-xl border border-black/20">${post.content_vi || ''}</textarea>
+                    <button type="button" onclick="saveAdminTimelinePost(${idx})" class="w-full py-2.5 rounded-xl bg-black text-white font-semibold hover:bg-neutral-800">
+                        Lưu & Tự Động Dịch Bài #${idx + 1}
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        async function uploadAdminTimelineImage(e, idx) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            showToast(`Đang tải ảnh bài #${idx + 1}...`);
+            try {
+                const compressed = await compressImageFile(file, 1000, 0.82);
+                TIMELINE_POSTS[idx].img = compressed;
+                await saveCustomCmsState();
+                renderTimeline();
+                renderAdminTimelineEditor();
+                showToast(`Đã lưu ảnh bài #${idx + 1}!`);
+            } catch (err) {
+                showToast('Lỗi tải ảnh, vui lòng thử lại.');
+            }
+        }
+
+        async function removeAdminTimelineImage(idx) {
+            delete TIMELINE_POSTS[idx].img;
+            await saveCustomCmsState();
+            renderTimeline();
+            renderAdminTimelineEditor();
+            showToast('Đã gỡ ảnh bài viết.');
+        }
+
+        async function saveAdminTimelinePost(idx) {
+            const type = document.getElementById(`tl-type-${idx}`).value;
+            const date = document.getElementById(`tl-date-${idx}`).value.trim();
+            const titleVi = document.getElementById(`tl-title-vi-${idx}`).value.trim();
+            const contentVi = document.getElementById(`tl-content-vi-${idx}`).value.trim();
+
+            if (!titleVi && !contentVi && !TIMELINE_POSTS[idx].img) {
+                showToast('Vui lòng nhập tiêu đề, nội dung hoặc tải ảnh bài viết!');
+                return;
+            }
+
+            showToast(`Đang lưu & dịch bài #${idx + 1} sang Tiếng Anh...`);
+            TIMELINE_POSTS[idx] = {
+                ...TIMELINE_POSTS[idx],
+                type,
+                date: date || new Date().toLocaleDateString('vi-VN'),
+                title_vi: titleVi,
+                title_en: titleVi ? await autoTranslateViToEn(titleVi) : '',
+                content_vi: contentVi,
+                content_en: contentVi ? await autoTranslateViToEn(contentVi) : ''
             };
-            window.cachedContactCfg = cfg;
-            applyCustomContact(cfg);
-            if (typeof window.cloudSaveContact === 'function') {
-                await window.cloudSaveContact(cfg);
-            }
-            showToast('Đã đồng bộ thông tin liên hệ lên toàn hệ thống!');
-        }
-
-        async function saveAdminService(tier, idx) {
-            const nameVi = document.getElementById(`srv-name-vi-${tier}-${idx}`).value.trim();
-            const price = document.getElementById(`srv-price-${tier}-${idx}`).value.trim();
-            const durVi = document.getElementById(`srv-dur-vi-${tier}-${idx}`).value.trim();
-            const descVi = document.getElementById(`srv-desc-vi-${tier}-${idx}`).value.trim();
-
-            showToast('Đang lưu & tự động dịch bảng giá sang Tiếng Anh...');
-            const item = SERVICES_DATA[tier][idx];
-            if (nameVi) {
-                item.name_vi = nameVi;
-                item.name_en = await autoTranslateViToEn(nameVi);
-            }
-            if (price) item.price = price;
-            if (durVi) {
-                item.duration_vi = durVi;
-                item.duration_en = await autoTranslateViToEn(durVi);
-            }
-            if (descVi) {
-                item.desc_vi = descVi;
-                item.desc_en = await autoTranslateViToEn(descVi);
-            }
 
             await saveCustomCmsState();
-            renderServices(currentTier);
-            showToast('Đã đồng bộ bảng giá & cập nhật cả 2 ngôn ngữ!');
+            renderTimeline();
+            showToast(`Đã đăng & đồng bộ bài #${idx + 1}!`);
         }
 
+        async function addAdminTimelinePost() {
+            TIMELINE_POSTS.unshift({
+                type: 'student',
+                date: new Date().toLocaleDateString('vi-VN'),
+                title_vi: 'Chúc mừng học viên mới chốt khóa học tại La Hương Academy',
+                title_en: 'Congratulations to our new student enrolling at La Huong Academy',
+                content_vi: '',
+                content_en: ''
+            });
+            await saveCustomCmsState();
+            renderTimeline();
+            renderAdminTimelineEditor();
+            showToast('Đã tạo bài đăng mới ở đầu danh sách — hãy nhập nội dung hoặc up ảnh rồi bấm Lưu!');
+        }
+
+        async function deleteAdminTimelinePost(idx) {
+            TIMELINE_POSTS.splice(idx, 1);
+            await saveCustomCmsState();
+            renderTimeline();
+            renderAdminTimelineEditor();
+            showToast('Đã xóa bài viết khỏi Timeline.');
+        }
         async function saveCustomCmsState() {
             const payload = {
                 i18n: I18N_DICT,
                 services: SERVICES_DATA,
                 reviews: REVIEWS_DATA,
+                slots: AVAILABLE_SLOTS,
+                timeline: TIMELINE_POSTS,
                 gallery: GALLERY_ITEMS.map(g => ({
                     title_vi: g.title_vi,
                     title_en: g.title_en,
@@ -2073,6 +2417,12 @@
             }
             if (parsed.reviews && Array.isArray(parsed.reviews)) {
                 REVIEWS_DATA = parsed.reviews;
+            }
+            if (parsed.slots && Array.isArray(parsed.slots)) {
+                AVAILABLE_SLOTS = parsed.slots;
+            }
+            if (parsed.timeline && Array.isArray(parsed.timeline)) {
+                TIMELINE_POSTS = parsed.timeline;
             }
             if (parsed.gallery && Array.isArray(parsed.gallery)) {
                 parsed.gallery.forEach((g, idx) => {
