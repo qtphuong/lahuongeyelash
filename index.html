@@ -164,13 +164,6 @@
                             <span class="font-bold text-black">0366 328 128</span>
                         </div>
                     </div>
-
-                    <!-- Nút đổi nhanh ảnh bìa -->
-                    <label for="poster-upload-input" class="absolute top-3 right-3 sm:top-5 sm:right-5 px-3.5 py-2 rounded-full bg-white/90 hover:bg-black hover:text-white text-black border border-black/15 text-[11px] font-semibold cursor-pointer backdrop-blur-md transition-all flex items-center gap-1.5 shadow-sm">
-                        <i data-lucide="image" class="w-3.5 h-3.5"></i>
-                        <span>Đổi Ảnh Bìa</span>
-                    </label>
-                    <input id="poster-upload-input" type="file" accept="image/*" class="hidden">
                 </div>
 
                 <!-- Dải giới thiệu & Nút hành động ngay dưới Poster -->
@@ -2042,24 +2035,6 @@
                 const todayStr = new Date().toISOString().split('T')[0];
                 dateInput.min = todayStr;
                 dateInput.value = todayStr;
-            }
-
-            const posterInput = document.getElementById('poster-upload-input');
-            const posterImg = document.getElementById('hero-poster-img');
-
-            if (posterInput && posterImg) {
-                posterInput.addEventListener('change', async (e) => {
-                    const file = e.target.files && e.target.files[0];
-                    if (!file) return;
-                    showToast('Đang nén & tải ảnh bìa lên hệ thống...');
-                    try {
-                        const compressedDataUrl = await compressImageFile(file, 1400, 0.85);
-                        await applyHeroPosterImage(compressedDataUrl);
-                        showToast('Đã cập nhật & đồng bộ ảnh bìa thành công!');
-                    } catch (err) {
-                        showToast('Không thể tải ảnh này, vui lòng thử ảnh khác.');
-                    }
-                });
             }
 
             setLanguage('vi');
