@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Hương Eyelash Extension | Nối Mi & Đào Tạo Chuyên Nghiệp</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FFFFFF;
+            color: #0A0A0A;
+            overflow-x: hidden;
+        }
+        /* Thanh cuộn tinh tế */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5F5F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #171717;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-white text-neutral-950 selection:bg-black selection:text-white flex flex-col min-h-screen">
+
+    <!-- =====================================================================
+         HEADER & NAVIGATION BAR (MONOCHROME LUXURY)
+    ====================================================================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-black/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+            <!-- Nút mở Menu Mobile (Trượt trái) -->
+            <button id="mobile-menu-btn" type="button" aria-label="Mở menu" class="lg:hidden p-2.5 -ml-2 rounded-xl text-black hover:bg-neutral-100 transition-colors">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+
+            <!-- Logo Thương Hiệu -->
+            <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black text-white flex items-center justify-center font-serif text-lg sm:text-xl font-bold tracking-wider">
+                    LH
+                </div>
+                <div class="leading-tight">
+                    <span class="block font-serif text-xl sm:text-2xl font-bold tracking-tight text-black">LA HƯƠNG</span>
+                    <span class="block text-[9px] sm:text-[10px] tracking-[0.22em] uppercase text-neutral-500 font-medium">Eyelash & Academy</span>
+                </div>
+            </a>
+
+            <!-- Menu Desktop -->
+            <nav class="hidden lg:flex items-center gap-7 text-xs uppercase tracking-[0.14em]">
+                <a href="#home" data-nav="home" onclick="navigateTo('home'); return false;" data-i18n="nav_home" class="text-black font-bold transition-colors py-2">Trang Chủ</a>
+                <a href="#services" data-nav="services" onclick="navigateTo('services'); return false;" data-i18n="nav_services" class="text-neutral-500 hover:text-black transition-colors py-2">Dịch Vụ & Khóa Học</a>
+                <a href="#gallery" data-nav="gallery" onclick="navigateTo('gallery'); return false;" data-i18n="nav_gallery" class="text-neutral-500 hover:text-black transition-colors py-2">Tác Phẩm</a>
+                <a href="#about" data-nav="about" onclick="navigateTo('about'); return false;" data-i18n="nav_about" class="text-neutral-500 hover:text-black transition-colors py-2">Giới Thiệu</a>
+                <a href="#reviews" data-nav="reviews" onclick="navigateTo('reviews'); return false;" data-i18n="nav_reviews" class="text-neutral-500 hover:text-black transition-colors py-2">Đánh Giá</a>
+            </nav>
+
+            <!-- Bộ chuyển ngôn ngữ VI/EN & Nút Book Now -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="inline-flex items-center p-1 rounded-full bg-neutral-100 border border-black/10">
+                    <button type="button" onclick="setLanguage('vi')" class="lang-btn-vi px-2.5 py-1 rounded-full text-[11px] font-bold bg-black text-white transition-all">VI</button>
+                    <button type="button" onclick="setLanguage('en')" class="lang-btn-en px-2.5 py-1 rounded-full text-[11px] font-bold text-neutral-500 hover:text-black transition-all">EN</button>
+                </div>
+
+                <button type="button" onclick="navigateTo('book')" data-i18n="nav_book" class="px-4 sm:px-6 py-2.5 rounded-full bg-black text-white hover:bg-neutral-800 text-xs font-semibold uppercase tracking-wider transition-all shadow-sm">
+                    Book Now
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         MOBILE OFF-CANVAS DRAWER MENU (NGĂN KÉO TRƯỢT TRÁI)
+    ====================================================================== -->
+    <div id="mobile-menu-backdrop" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs hidden transition-opacity"></div>
+    <aside id="mobile-menu-drawer" class="fixed top-0 left-0 bottom-0 z-50 w-72 max-w-[82vw] bg-white shadow-2xl transform -translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between">
+        <div>
+            <div class="h-16 px-5 border-b border-black/10 flex items-center justify-between">
+                <span class="font-serif text-xl font-bold tracking-wide text-black">LA HƯƠNG</span>
+                <button id="mobile-menu-close" type="button" aria-label="Đóng menu" class="p-2 rounded-xl text-neutral-500 hover:text-black hover:bg-neutral-100">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <nav class="flex flex-col divide-y divide-black/10 text-xs uppercase tracking-[0.16em] font-semibold">
+                <a href="#home" data-nav="home" onclick="navigateTo('home'); return false;" data-i18n="nav_home" class="px-6 py-4 text-black hover:bg-neutral-50">Trang Chủ</a>
+                <a href="#services" data-nav="services" onclick="navigateTo('services'); return false;" data-i18n="nav_services" class="px-6 py-4 text-neutral-600 hover:bg-neutral-50">Dịch Vụ & Khóa Học</a>
+                <a href="#gallery" data-nav="gallery" onclick="navigateTo('gallery'); return false;" data-i18n="nav_gallery" class="px-6 py-4 text-neutral-600 hover:bg-neutral-50">Tác Phẩm</a>
+                <a href="#about" data-nav="about" onclick="navigateTo('about'); return false;" data-i18n="nav_about" class="px-6 py-4 text-neutral-600 hover:bg-neutral-50">Giới Thiệu</a>
+                <a href="#reviews" data-nav="reviews" onclick="navigateTo('reviews'); return false;" data-i18n="nav_reviews" class="px-6 py-4 text-neutral-600 hover:bg-neutral-50">Đánh Giá</a>
+                <a href="#book" data-nav="book" onclick="navigateTo('book'); return false;" data-i18n="nav_book" class="px-6 py-4 text-black bg-neutral-100 font-bold">Book Now</a>
+            </nav>
+        </div>
+
+        <div class="p-5 border-t border-black/10 space-y-3 bg-neutral-50">
+            <p class="text-[11px] text-neutral-500 leading-relaxed" data-contact-address>102 Ngõ 72 Nguyễn Chí Thanh, Đống Đa, Hà Nội</p>
+            <a href="tel:0366328128" data-contact-phone class="block text-sm font-bold text-black">0366 328 128</a>
+        </div>
+    </aside>
+
+    <!-- =====================================================================
+         FLOATING CONTACT DOCK (CẠNH PHẢI MÀN HÌNH)
+    ====================================================================== -->
+    <div class="fixed right-3 sm:right-5 top-1/2 -translate-y-1/2 z-30 w-11 flex flex-col rounded-2xl bg-white border border-black/15 shadow-xl overflow-hidden divide-y divide-black/10">
+        <a href="tel:0366328128" title="Gọi Hotline" class="h-11 w-11 hover:bg-black hover:text-white text-black transition-colors flex items-center justify-center">
+            <i data-lucide="phone" class="w-4 h-4"></i>
+        </a>
+        <a href="https://zalo.me/0366328128" target="_blank" rel="noopener" title="Chat Zalo" class="h-11 w-11 hover:bg-black hover:text-white text-black transition-colors flex items-center justify-center font-bold text-[11px] tracking-tight">
+            Zalo
+        </a>
+        <a href="https://www.facebook.com/la.huong.782750" target="_blank" rel="noopener" title="Facebook La Hương" class="h-11 w-11 hover:bg-black hover:text-white text-black transition-colors flex items-center justify-center">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@noimidep.hanoi" target="_blank" rel="noopener" title="TikTok @noimidep.hanoi" class="h-11 w-11 hover:bg-black hover:text-white text-black transition-colors flex items-center justify-center">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+        </a>
+        <a href="https://maps.google.com/?q=102+Ngõ+72+Nguyễn+Chí+Thanh,+Đống+ Đa,+Hà+Nội" target="_blank" rel="noopener" title="Bản đồ chỉ đường" class="h-11 w-11 hover:bg-black hover:text-white text-black transition-colors flex items-center justify-center">
+            <i data-lucide="map-pin" class="w-4 h-4"></i>
+        </a>
+    </div>
+
+    <!-- =====================================================================
+         MAIN CONTENT AREA (SPA SECTIONS)
+    ====================================================================== -->
+    <main class="flex-1">
+
+        <!-- =================================================================
+             1. TRANG CHỦ (HOME)
+        ================================================================== -->
+        <section id="page-home" class="page-section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16 sm:pt-10 sm:pb-24">
+                <!-- Khung Poster Toàn Cảnh (Không bị chữ đè che mẫu) -->
+                <div class="relative rounded-3xl overflow-hidden border border-black/15 bg-neutral-100 shadow-sm">
+                    <img id="hero-poster-img" src="image_0d6fc0.jpg" alt="La Hương Eyelash Extension Poster" onerror="this.style.display='none'; document.getElementById('hero-poster-fallback').classList.remove('hidden');" class="w-full h-auto max-h-[78vh] object-cover object-center block">
+
+                    <!-- Giao diện dự phòng thanh lịch nếu chưa có file ảnh cục bộ -->
+                    <div id="hero-poster-fallback" class="hidden py-20 sm:py-28 px-6 text-center bg-gradient-to-b from-neutral-100 to-white">
+                        <p class="text-[11px] tracking-[0.28em] uppercase text-neutral-500 mb-3">EYELASH EXTENSION & ACADEMY</p>
+                        <h1 class="font-serif text-5xl sm:text-7xl font-bold tracking-tight text-black mb-4">La Hương</h1>
+                        <p class="text-xs sm:text-sm tracking-[0.2em] uppercase text-neutral-600 mb-6">Đào Tạo Nối Mi Chuyên Nghiệp • Hà Nội</p>
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-black/15 bg-white text-xs text-neutral-700">
+                            <span>102 Ngõ 72 Nguyễn Chí Thanh</span>
+                            <span>•</span>
+                            <span class="font-bold text-black">0366 328 128</span>
+                        </div>
+                    </div>
+
+                    <!-- Nút đổi nhanh ảnh bìa -->
+                    <label for="poster-upload-input" class="absolute top-3 right-3 sm:top-5 sm:right-5 px-3.5 py-2 rounded-full bg-white/90 hover:bg-black hover:text-white text-black border border-black/15 text-[11px] font-semibold cursor-pointer backdrop-blur-md transition-all flex items-center gap-1.5 shadow-sm">
+                        <i data-lucide="image" class="w-3.5 h-3.5"></i>
+                        <span>Đổi Ảnh Bìa</span>
+                    </label>
+                    <input id="poster-upload-input" type="file" accept="image/*" class="hidden">
+                </div>
+
+                <!-- Dải giới thiệu & Nút hành động ngay dưới Poster -->
+                <div class="mt-8 sm:mt-10 rounded-3xl border border-black/10 bg-white p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="max-w-2xl">
+                        <p data-i18n="hero_badge" class="text-[11px] font-bold tracking-[0.22em] uppercase text-neutral-400 mb-2">HANOI LUXURY LASH STUDIO & ACADEMY</p>
+                        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-black leading-tight mb-3">
+                            La Hương Eyelash Extension
+                        </h2>
+                        <p data-i18n="hero_subtitle" class="text-sm sm:text-base text-neutral-600 leading-relaxed">
+                            Nghệ thuật nối mi thiết kế thủ công & đào tạo chuyên nghiệp bởi Master La Hương.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 sm:gap-4 shrink-0">
+                        <button type="button" onclick="navigateTo('book')" data-i18n="hero_cta" class="px-7 py-4 rounded-full bg-black text-white hover:bg-neutral-800 text-xs sm:text-sm font-semibold uppercase tracking-wider transition-all shadow-md">
+                            Đặt Lịch Ngay
+                        </button>
+                        <button type="button" onclick="navigateTo('services')" data-i18n="hero_cta2" class="px-7 py-4 rounded-full border border-black text-black hover:bg-black hover:text-white text-xs sm:text-sm font-semibold uppercase tracking-wider transition-all">
+                            Xem Bảng Giá
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3 Thẻ Điểm Nhấn Nhanh -->
+                <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div onclick="navigateTo('services'); switchServiceMainTab('lash');" class="cursor-pointer rounded-3xl border border-black/10 p-6 hover:border-black transition-all bg-neutral-50/60">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-widest text-neutral-400">01 / DỊCH VỤ</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 text-black"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-black mb-1">Nối Theo Bảng Chất Liệu</h3>
+                        <p class="text-xs sm:text-sm text-neutral-600">Đồng giá mọi dáng mi tự chọn (Lụa Hàn, Lông Thỏ, Trung Hoa, Châu Âu...).</p>
+                    </div>
+
+                    <div onclick="navigateTo('services'); switchServiceMainTab('courses');" class="cursor-pointer rounded-3xl border border-black/10 p-6 hover:border-black transition-all bg-neutral-50/60">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-widest text-neutral-400">02 / ĐÀO TẠO</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 text-black"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-black mb-1">Khóa Học Nối Mi Chuyên Nghiệp</h3>
+                        <p class="text-xs sm:text-sm text-neutral-600">3 khóa cho người mới & 2 khóa nâng cao chuyên sâu, bảo hành tay nghề 1 năm.</p>
+                    </div>
+
+                    <div onclick="navigateTo('book')" class="cursor-pointer rounded-3xl border border-black/10 p-6 hover:border-black transition-all bg-neutral-50/60">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-widest text-neutral-400">03 / ĐẶT LỊCH</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 text-black"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-black mb-1">Chọn Chuyên Viên / Master</h3>
+                        <p class="text-xs sm:text-sm text-neutral-600">Đặt lịch riêng với Chuyên Viên tiệm hoặc trực tiếp Master La Hương (+100K/bộ).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             2. DỊCH VỤ & KHÓA HỌC (GỘP 1 TRANG CÓ SUB-TABS)
+        ================================================================== -->
+        <section id="page-services" class="page-section hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <p data-i18n="services_kicker" class="text-[11px] font-bold tracking-[0.24em] uppercase text-neutral-400 mb-2">DỊCH VỤ & ĐÀO TẠO</p>
+                    <h2 data-i18n="services_title" class="font-serif text-3xl sm:text-5xl font-semibold text-black mb-4">Bảng Giá Chất Liệu Mi & Khóa Học</h2>
+                </div>
+
+                <!-- Thanh chuyển 2 phân mục con: 1. Dịch Vụ Nối Mi | 2. Khóa Học Nối Mi -->
+                <div class="flex justify-center mb-10">
+                    <div class="inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-full bg-neutral-100 border border-black/10">
+                        <button id="btn-subtab-lash" type="button" onclick="switchServiceMainTab('lash')" data-i18n="tab_lash_service" class="px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-black text-white transition-all">
+                            1. Dịch Vụ Nối Mi
+                        </button>
+                        <button id="btn-subtab-course" type="button" onclick="switchServiceMainTab('courses')" data-i18n="tab_academy_course" class="px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-neutral-100 text-neutral-600 hover:text-black transition-all">
+                            2. Khóa Học Nối Mi
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PHÂN MỤC 1: BẢNG GIÁ CHẤT LIỆU MI -->
+                <div id="subtab-lash-content">
+                    <div class="max-w-3xl mx-auto mb-8 rounded-2xl bg-neutral-100 border border-black/10 px-5 py-3.5 text-center text-xs sm:text-sm font-medium text-neutral-800">
+                        ✨ <strong>Lưu ý:</strong> Tiệm nối theo bảng chất liệu sợi mi — <strong>dáng mi nào cũng được, đồng giá như bảng dưới đây</strong>. Bảng giá <strong>Master La Hương sẽ là +100K / bộ mi</strong>.
+                    </div>
+
+                    <!-- Nút chọn bảng giá Chuyên Viên vs Master La Hương -->
+                    <div class="max-w-2xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+                        <button id="tier-btn-specialist" type="button" onclick="switchPriceTier('specialist')" class="p-4 sm:p-5 rounded-2xl border-2 border-black bg-black text-white text-left transition-all cursor-pointer">
+                            <div class="flex items-center justify-between mb-1">
+                                <span data-i18n="tier_spec_title" class="font-bold text-sm sm:text-base">Chuyên Viên Tiệm</span>
+                                <span class="text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-white/15">Standard</span>
+                            </div>
+                            <p data-i18n="tier_spec_desc" class="text-xs opacity-80">Tay nghề chuẩn xác, tỉ mỉ từng sợi mi</p>
+                        </button>
+
+                        <button id="tier-btn-master" type="button" onclick="switchPriceTier('master')" class="p-4 sm:p-5 rounded-2xl border border-black/15 bg-white text-black hover:border-black transition-all text-left cursor-pointer">
+                            <div class="flex items-center justify-between mb-1">
+                                <span data-i18n="tier_master_title" class="font-bold text-sm sm:text-base">Master La Hương</span>
+                                <span class="text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-black text-white">+100K/bộ</span>
+                            </div>
+                            <p data-i18n="tier_master_desc" class="text-xs opacity-75">Trực tiếp thiết kế & thực hiện (+100K/bộ)</p>
+                        </button>
+                    </div>
+
+                    <!-- Lưới Bảng Chất Liệu Mi -->
+                    <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10"></div>
+
+                    <!-- Dịch vụ lẻ đi kèm (Tháo mi, Dặm mi, Uốn mi Hàn) -->
+                    <div class="rounded-3xl border border-black/15 bg-neutral-50 p-6 sm:p-8">
+                        <h3 class="font-serif text-2xl font-semibold text-black mb-5 text-center sm:text-left">Dịch Vụ Chăm Sóc & Uốn Mi</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="rounded-2xl bg-white border border-black/10 p-5 flex items-center justify-between">
+                                <div>
+                                    <p class="font-bold text-sm text-black">Tháo Mi</p>
+                                    <p class="text-xs text-neutral-500 mt-0.5">Tháo sáp dịu nhẹ, không rụng mi thật</p>
+                                </div>
+                                <span class="font-bold text-sm px-3 py-1 rounded-full bg-neutral-100 text-black whitespace-nowrap">30K – 50K</span>
+                            </div>
+
+                            <div class="rounded-2xl bg-white border border-black/10 p-5 flex items-center justify-between">
+                                <div>
+                                    <p class="font-bold text-sm text-black">Dặm Mi</p>
+                                    <p class="text-xs text-neutral-500 mt-0.5">Phục hồi form mi đầy đặn như mới</p>
+                                </div>
+                                <span class="font-bold text-sm px-3 py-1 rounded-full bg-neutral-100 text-black whitespace-nowrap">150K – 350K</span>
+                            </div>
+
+                            <div class="rounded-2xl bg-white border border-black/10 p-5 flex items-center justify-between">
+                                <div>
+                                    <p class="font-bold text-sm text-black">Uốn Mi Hàn</p>
+                                    <p class="text-xs text-neutral-500 mt-0.5">Uốn cong tự nhiên phủ dưỡng keratin</p>
+                                </div>
+                                <span class="font-bold text-sm px-3 py-1 rounded-full bg-neutral-100 text-black whitespace-nowrap">300K</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PHÂN MỤC 2: KHÓA HỌC NỐI MI (3 KHÓA NGƯỜI MỚI + 2 KHÓA NÂNG CAO) -->
+                <div id="subtab-course-content" class="hidden space-y-12">
+                    <!-- Nhóm 1: 3 Khóa Học Cho Người Mới -->
+                    <div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <span class="px-3.5 py-1 rounded-full bg-black text-white text-xs font-bold uppercase tracking-wider">Nhóm 01</span>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-black">3 Khóa Học Dành Cho Người Mới</h3>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            <!-- Khóa 1: Khóa Tổng Hợp (Nổi bật) -->
+                            <div class="lg:col-span-2 rounded-3xl border-2 border-black bg-white p-6 sm:p-8 shadow-lg flex flex-col justify-between">
+                                <div>
+                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                                        <span class="px-3 py-1 rounded-full bg-black text-white text-[11px] font-bold uppercase tracking-wider">Khóa 1 • Toàn Diện Nhất</span>
+                                        <span class="text-xs font-semibold text-neutral-600">Thời gian học: 2 – 3 tháng</span>
+                                    </div>
+                                    <h4 class="font-serif text-2xl sm:text-3xl font-bold text-black mb-3">KHÓA HỌC TỔNG HỢP (TỪ CƠ BẢN ĐẾN NÂNG CAO)</h4>
+                                    <p class="text-sm text-neutral-600 mb-5 leading-relaxed">
+                                        Đầy đủ toàn bộ kiến thức từ nền tảng đến chuyên sâu: kỹ thuật 1 nhíp nối mi thiết kế siêu bay và 2 nhíp cách tạo fan, nối volume cơ bản đến nâng cao, bí quyết nối mi siêu bền.
+                                    </p>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-6">
+                                        <div class="rounded-2xl bg-neutral-50 border border-black/10 p-4 space-y-2 text-xs sm:text-sm">
+                                            <p class="font-bold text-black uppercase tracking-wider text-xs mb-2">Nội dung đào tạo bao gồm:</p>
+                                            <p>▪️ Khóa chuyên kỹ thuật 2 nhíp</p>
+                                            <p>▪️ Khóa chuyên kỹ thuật 1 nhíp</p>
+                                            <p>▪️ Kỹ thuật nối mi Trung Hoa</p>
+                                            <p>▪️ Kỹ thuật nối mi Volume Châu Âu</p>
+                                            <p>▪️ Kỹ thuật nối mi siêu bền</p>
+                                            <p>▪️ Buổi lý thuyết nhìn nhận dáng mắt & tự thiết kế kiểu mi</p>
+                                        </div>
+
+                                        <div class="rounded-2xl bg-black text-white p-4 space-y-2.5 text-xs sm:text-sm">
+                                            <p class="font-bold uppercase tracking-wider text-xs text-neutral-300 mb-2">🎁 Quà Tặng Kèm Khóa Tổng Hợp:</p>
+                                            <p>✔️ Tặng bộ đồ dùng nối mi cơ bản</p>
+                                            <p>✔️ Tặng Khóa uốn mi Hàn Quốc</p>
+                                            <p>✔️ Tặng Khóa chụp ảnh, thiết kế & chỉnh sửa hình ảnh</p>
+                                            <div class="pt-2 border-t border-white/15 text-xs text-neutral-300 leading-relaxed">
+                                                ✨ <strong>Cam kết:</strong> Sau khóa vẫn hỗ trợ kèm lại nếu yếu tay nghề và cập nhật kiến thức mới <strong>miễn phí trong 1 năm</strong>.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="button" onclick="selectServiceAndBook('Tư vấn Khóa Học Tổng Hợp (2-3 tháng)', 'master')" class="w-full py-3.5 rounded-full bg-black text-white hover:bg-neutral-800 text-xs font-semibold uppercase tracking-wider transition-all">
+                                    Đăng Ký Tư Vấn Khóa Tổng Hợp
+                                </button>
+                            </div>
+
+                            <!-- Cột phải: Khóa 2 & Khóa 3 cho người mới -->
+                            <div class="flex flex-col gap-6">
+                                <div class="flex-1 rounded-3xl border border-black/15 bg-white p-6 flex flex-col justify-between">
+                                    <div>
+                                        <div class="flex items-center justify-between gap-2 mb-3">
+                                            <span class="px-3 py-1 rounded-full bg-neutral-100 text-black text-[11px] font-bold uppercase">Khóa 2</span>
+                                            <span class="text-xs font-medium text-neutral-500">Học 2 tháng</span>
+                                        </div>
+                                        <h4 class="font-serif text-xl sm:text-2xl font-bold text-black mb-2">Khóa Chuyên 1 Kỹ Thuật Mi Thiết Kế</h4>
+                                        <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed mb-5">
+                                            Tập trung chuyên sâu vào 1 kỹ thuật (1 nhíp hoặc 2 nhíp), thành thạo các dáng mi thiết kế hiện đại trong 2 tháng.
+                                        </p>
+                                    </div>
+                                    <button type="button" onclick="selectServiceAndBook('Tư vấn Khóa Chuyên 1 Kỹ Thuật Mi Thiết Kế (2 tháng)', 'master')" class="w-full py-3 rounded-full border border-black text-black hover:bg-black hover:text-white text-xs font-semibold uppercase tracking-wider transition-all">
+                                        Đăng Ký Tư Vấn
+                                    </button>
+                                </div>
+
+                                <div class="flex-1 rounded-3xl border border-black/15 bg-white p-6 flex flex-col justify-between">
+                                    <div>
+                                        <div class="flex items-center justify-between gap-2 mb-3">
+                                            <span class="px-3 py-1 rounded-full bg-neutral-100 text-black text-[11px] font-bold uppercase">Khóa 3</span>
+                                            <span class="text-xs font-medium text-neutral-500">Chuyên sâu</span>
+                                        </div>
+                                        <h4 class="font-serif text-xl sm:text-2xl font-bold text-black mb-2">Khóa Chuyên 2 Nhíp Châu Âu</h4>
+                                        <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed mb-5">
+                                            Đào tạo bài bản kỹ thuật tạo fan 2 nhíp chuẩn xác, kiểm soát chân keo và cấu trúc mi Volume Châu Âu.
+                                        </p>
+                                    </div>
+                                    <button type="button" onclick="selectServiceAndBook('Tư vấn Khóa Chuyên 2 Nhíp Châu Âu', 'master')" class="w-full py-3 rounded-full border border-black text-black hover:bg-black hover:text-white text-xs font-semibold uppercase tracking-wider transition-all">
+                                        Đăng Ký Tư Vấn
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nhóm 2: 2 Khóa Mi Nâng Cao -->
+                    <div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <span class="px-3.5 py-1 rounded-full bg-neutral-200 text-black text-xs font-bold uppercase tracking-wider">Nhóm 02</span>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-black">2 Khóa Mi Nâng Cao (Dành Cho Thợ Đã Có Nghề)</h3>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="rounded-3xl border border-black/15 bg-neutral-50 p-6 sm:p-8 flex flex-col justify-between">
+                                <div>
+                                    <span class="inline-block px-3 py-1 rounded-full bg-white border border-black/10 text-[11px] font-bold uppercase mb-3">Nâng Cao 01</span>
+                                    <h4 class="font-serif text-2xl font-bold text-black mb-2">Khóa Nâng Cao Mi Trung Hoa</h4>
+                                    <p class="text-sm text-neutral-600 leading-relaxed mb-6">
+                                        Nâng cấp tư duy thiết kế trụ mi, phối độ dài và độ cong chuẩn phong cách Douyin / Trung Hoa thời thượng, khắc phục lỗi bết trụ.
+                                    </p>
+                                </div>
+                                <button type="button" onclick="selectServiceAndBook('Tư vấn Khóa Nâng Cao Mi Trung Hoa', 'master')" class="w-full py-3 rounded-full bg-black text-white hover:bg-neutral-800 text-xs font-semibold uppercase tracking-wider transition-all">
+                                    Đăng Ký Khóa Nâng Cao Mi Trung Hoa
+                                </button>
+                            </div>
+
+                            <div class="rounded-3xl border border-black/15 bg-neutral-50 p-6 sm:p-8 flex flex-col justify-between">
+                                <div>
+                                    <span class="inline-block px-3 py-1 rounded-full bg-white border border-black/10 text-[11px] font-bold uppercase mb-3">Nâng Cao 02</span>
+                                    <h4 class="font-serif text-2xl font-bold text-black mb-2">Khóa Chuyên Sâu Độ Bền</h4>
+                                    <p class="text-sm text-neutral-600 leading-relaxed mb-6">
+                                        Giải mã toàn bộ nguyên lý keo nối, độ ẩm, điểm tiếp xúc chân mi và xử lý mi dầu giúp giữ độ bền vượt trội từ 4–6 tuần.
+                                    </p>
+                                </div>
+                                <button type="button" onclick="selectServiceAndBook('Tư vấn Khóa Chuyên Sâu Độ Bền', 'master')" class="w-full py-3 rounded-full bg-black text-white hover:bg-neutral-800 text-xs font-semibold uppercase tracking-wider transition-all">
+                                    Đăng Ký Khóa Chuyên Sâu Độ Bền
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             3. BỘ SƯU TẬP TÁC PHẨM (OUR GALLERY)
+        ================================================================== -->
+        <section id="page-gallery" class="page-section hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <p data-i18n="gallery_kicker" class="text-[11px] font-bold tracking-[0.24em] uppercase text-neutral-400 mb-2">BỘ SƯU TẬP TÁC PHẨM</p>
+                    <h2 data-i18n="gallery_title" class="font-serif text-3xl sm:text-5xl font-semibold text-black mb-6">Các Dáng Mi Thiết Kế Nổi Bật</h2>
+
+                    <!-- Bộ lọc danh mục tác phẩm -->
+                    <div class="flex flex-wrap justify-center gap-2">
+                        <button type="button" data-filter="all" onclick="filterGallery('all')" class="gallery-filter-btn px-5 py-2 rounded-full text-xs font-semibold bg-black text-white transition-all">Tất Cả</button>
+                        <button type="button" data-filter="douyin" onclick="filterGallery('douyin')" class="gallery-filter-btn px-5 py-2 rounded-full text-xs font-semibold bg-neutral-100 text-neutral-600 hover:text-black transition-all">Mi Trung Hoa / Douyin</button>
+                        <button type="button" data-filter="natural" onclick="filterGallery('natural')" class="gallery-filter-btn px-5 py-2 rounded-full text-xs font-semibold bg-neutral-100 text-neutral-600 hover:text-black transition-all">Tự Nhiên / Lụa Hàn</button>
+                        <button type="button" data-filter="volume" onclick="filterGallery('volume')" class="gallery-filter-btn px-5 py-2 rounded-full text-xs font-semibold bg-neutral-100 text-neutral-600 hover:text-black transition-all">Volume Châu Âu</button>
+                    </div>
+                </div>
+
+                <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             4. GIỚI THIỆU (ABOUT)
+        ================================================================== -->
+        <section id="page-about" class="page-section hidden">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+                <div class="rounded-3xl border border-black/15 bg-white p-8 sm:p-12 lg:p-16">
+                    <p data-i18n="about_kicker" class="text-[11px] font-bold tracking-[0.24em] uppercase text-neutral-400 mb-3">VỀ LA HƯƠNG LASHROOM</p>
+                    <h2 data-i18n="about_title" class="font-serif text-3xl sm:text-5xl font-semibold text-black mb-6 leading-tight">Nâng Tầm Vẻ Đẹp Đôi Mắt Của Bạn</h2>
+                    <p data-i18n="about_desc" class="text-sm sm:text-base text-neutral-600 leading-relaxed max-w-3xl mb-10">
+                        Tại La Hương Eyelash Extension, mỗi bộ mi là một tác phẩm được đo ni đóng giày riêng theo tỷ lệ khuôn mặt và dáng mắt của từng khách hàng. Sử dụng chất liệu sợi mi cao cấp siêu nhẹ, keo nối chuẩn an toàn không cay cộm và bền đẹp từ 4–6 tuần.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 border-t border-black/10">
+                        <div>
+                            <p class="font-serif text-4xl font-bold text-black mb-1">100%</p>
+                            <p class="text-xs uppercase tracking-wider font-semibold text-neutral-500">Thiết kế đo ni theo dáng mắt</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-4xl font-bold text-black mb-1">4 – 6 Tuần</p>
+                            <p class="text-xs uppercase tracking-wider font-semibold text-neutral-500">Độ bền chuẩn kỹ thuật</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-4xl font-bold text-black mb-1">4.9 / 5 ★</p>
+                            <p class="text-xs uppercase tracking-wider font-semibold text-neutral-500">Khách hàng hài lòng & quay lại</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             5. ĐÁNH GIÁ KHÁCH HÀNG (REVIEWS)
+        ================================================================== -->
+        <section id="page-reviews" class="page-section hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <p data-i18n="reviews_kicker" class="text-[11px] font-bold tracking-[0.24em] uppercase text-neutral-400 mb-2">KHÁCH HÀNG NÓI GÌ</p>
+                    <h2 data-i18n="reviews_title" class="font-serif text-3xl sm:text-5xl font-semibold text-black mb-3">Đánh Giá Thực Tế Từ Khách Hàng</h2>
+                    <p class="text-sm font-semibold text-black">★★★★★ 4.9 / 5.0 Rating</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="rounded-3xl border border-black/10 bg-neutral-50 p-7">
+                        <p class="text-sm text-black font-bold mb-3">★★★★★</p>
+                        <p class="text-sm text-neutral-700 leading-relaxed mb-5">
+                            "Mình nối bộ Mi Tơ Thỏ Trung Hoa bên chị La Hương rất nhiều lần rồi. Sợi mi nhẹ tênh như không nối, trụ mi lên sắc nét mà giữ được hơn 5 tuần mới phải đi dặm."
+                        </p>
+                        <p class="text-xs font-bold uppercase tracking-wider text-black">Minh Anh • Hà Nội</p>
+                    </div>
+
+                    <div class="rounded-3xl border border-black/10 bg-neutral-50 p-7">
+                        <p class="text-sm text-black font-bold mb-3">★★★★★</p>
+                        <p class="text-sm text-neutral-700 leading-relaxed mb-5">
+                            "Không gian tiệm sạch sẽ, thơm dễ chịu, các bạn chuyên viên làm cực kỳ nhẹ tay và không hề bị cay mắt. Bảng giá tính theo chất liệu nên chọn dáng thoải mái."
+                        </p>
+                        <p class="text-xs font-bold uppercase tracking-wider text-black">Khánh Linh • Đống Đa</p>
+                    </div>
+
+                    <div class="rounded-3xl border border-black/10 bg-neutral-50 p-7">
+                        <p class="text-sm text-black font-bold mb-3">★★★★★</p>
+                        <p class="text-sm text-neutral-700 leading-relaxed mb-5">
+                            "Mình tốt nghiệp Khóa Tổng Hợp tại La Hương và hiện đã mở tiệm riêng. Cô giáo dạy cực kỳ có tâm, cầm tay chỉ việc từ cách tạo fan đến chụp ảnh giữ khách."
+                        </p>
+                        <p class="text-xs font-bold uppercase tracking-wider text-black">Thu Thảo • Học Viên Khóa Tổng Hợp</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             6. BOOK NOW (ĐẶT LỊCH TRỰC TUYẾN)
+        ================================================================== -->
+        <section id="page-book" class="page-section hidden">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+                <div class="text-center mb-10">
+                    <p data-i18n="book_kicker" class="text-[11px] font-bold tracking-[0.24em] uppercase text-neutral-400 mb-2">ĐẶT LỊCH TRỰC TUYẾN</p>
+                    <h2 data-i18n="book_title" class="font-serif text-3xl sm:text-5xl font-semibold text-black">Book Now — Giữ Chỗ Trước</h2>
+                </div>
+
+                <form id="booking-form" class="rounded-3xl border border-black/15 bg-white p-6 sm:p-10 shadow-sm space-y-6">
+                    <!-- Chọn Người Thực Hiện -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-black mb-3">1. Chọn Người Thực Hiện</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="specialist" value="Chuyên Viên Tiệm" checked class="peer sr-only">
+                                <div class="p-4 rounded-2xl border border-black/15 peer-checked:border-black peer-checked:bg-black peer-checked:text-white transition-all">
+                                    <p class="font-bold text-sm">Chuyên Viên Tiệm</p>
+                                    <p class="text-xs opacity-75 mt-0.5">Theo bảng giá tiêu chuẩn</p>
+                                </div>
+                            </label>
+
+                            <label class="cursor-pointer">
+                                <input type="radio" name="specialist" value="Master La Hương (+100K/bộ)" class="peer sr-only">
+                                <div class="p-4 rounded-2xl border border-black/15 peer-checked:border-black peer-checked:bg-black peer-checked:text-white transition-all">
+                                    <p class="font-bold text-sm">Master La Hương</p>
+                                    <p class="text-xs opacity-75 mt-0.5">Phụ thu +100K / bộ mi</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Chọn Dịch Vụ / Khóa Học -->
+                    <div>
+                        <label for="service-select" class="block text-xs font-bold uppercase tracking-wider text-black mb-2">2. Chọn Dịch Vụ Nối Mi / Khóa Học</label>
+                        <select id="service-select" required class="w-full px-4 py-3.5 rounded-2xl border border-black/20 bg-white text-sm text-black focus:outline-none focus:border-black">
+                            <optgroup label="Bảng Chất Liệu Mi (Chuyên Viên | Master +100K)">
+                                <option value="Mi Lụa Hàn (280K – 320K)">Mi Lụa Hàn (280K – 320K)</option>
+                                <option value="Mi Lông Thỏ (350K – 400K)">Mi Lông Thỏ (350K – 400K)</option>
+                                <option value="Mi Mix Màu (30K – 450K)">Mi Mix Màu (30K – 450K)</option>
+                                <option value="Mi Trung Hoa (400K – 450K)">Mi Trung Hoa (400K – 450K)</option>
+                                <option value="Mi Tơ Thỏ Trung Hoa (450K – 500K)">Mi Tơ Thỏ Trung Hoa (450K – 500K)</option>
+                                <option value="Mi Châu Âu (550K – 600K)">Mi Châu Âu (550K – 600K)</option>
+                            </optgroup>
+                            <optgroup label="Dịch Vụ Lẻ">
+                                <option value="Tháo Mi (30K – 50K)">Tháo Mi (30K – 50K)</option>
+                                <option value="Dặm Mi (150K – 350K)">Dặm Mi (150K – 350K)</option>
+                                <option value="Uốn Mi Hàn (300K)">Uốn Mi Hàn (300K)</option>
+                            </optgroup>
+                            <optgroup label="Đăng Ký Tư Vấn Khóa Học">
+                                <option value="Tư vấn Khóa Học Tổng Hợp (2-3 tháng)">Tư vấn Khóa Học Tổng Hợp (2-3 tháng)</option>
+                                <option value="Tư vấn Khóa Chuyên 1 Kỹ Thuật Mi Thiết Kế">Tư vấn Khóa Chuyên 1 Kỹ Thuật Mi Thiết Kế</option>
+                                <option value="Tư vấn Khóa Chuyên 2 Nhíp Châu Âu">Tư vấn Khóa Chuyên 2 Nhíp Châu Âu</option>
+                                <option value="Tư vấn Khóa Nâng Cao Mi Trung Hoa">Tư vấn Khóa Nâng Cao Mi Trung Hoa</option>
+                                <option value="Tư vấn Khóa Chuyên Sâu Độ Bền">Tư vấn Khóa Chuyên Sâu Độ Bền</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <!-- Ngày & Giờ -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="booking-date" class="block text-xs font-bold uppercase tracking-wider text-black mb-2">3. Ngày Hẹn *</label>
+                            <input id="booking-date" type="date" required class="w-full px-4 py-3.5 rounded-2xl border border-black/20 text-sm text-black focus:outline-none focus:border-black">
+                        </div>
+                        <div>
+                            <label for="booking-time" class="block text-xs font-bold uppercase tracking-wider text-black mb-2">4. Khung Giờ *</label>
+                            <select id="booking-time" required class="w-full px-4 py-3.5 rounded-2xl border border-black/20 bg-white text-sm text-black focus:outline-none focus:border-black">
+                                <option value="09:00">09:00 Sáng</option>
+                                <option value="10:30">10:30 Sáng</option>
+                                <option value="13:30">13:30 Chiều</option>
+                                <option value="15:00">15:00 Chiều</option>
+                                <option value="16:30">16:30 Chiều</option>
+                                <option value="18:30">18:30 Tối</option>
+                                <option value="20:00">20:00 Tối</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Họ Tên & Số Điện Thoại -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="client-name" class="block text-xs font-bold uppercase tracking-wider text-black mb-2">5. Họ & Tên Khách Hàng *</label>
+                            <input id="client-name" type="text" required placeholder="Nhập tên của bạn..." class="w-full px-4 py-3.5 rounded-2xl border border-black/20 text-sm text-black focus:outline-none focus:border-black">
+                        </div>
+                        <div>
+                            <label for="client-phone" class="block text-xs font-bold uppercase tracking-wider text-black mb-2">6. Số Điện Thoại / Zalo *</label>
+                            <input id="client-phone" type="tel" required placeholder="09xx xxx xxx" class="w-full px-4 py-3.5 rounded-2xl border border-black/20 text-sm text-black focus:outline-none focus:border-black">
+                        </div>
+                    </div>
+
+                    <!-- Ghi Chú Dáng Mi -->
+                    <div>
+                        <label for="client-note" class="block text-xs font-bold uppercase tracking-wider text-black mb-2">7. Dáng Mi Mong Muốn / Ghi Chú</label>
+                        <input id="client-note" type="text" placeholder="Ví dụ: Dáng Douyin tự nhiên, Katun, mắt mèo, hoặc mi hiện tại cần tháo..." class="w-full px-4 py-3.5 rounded-2xl border border-black/20 text-sm text-black focus:outline-none focus:border-black">
+                    </div>
+
+                    <button type="submit" class="w-full py-4 rounded-full bg-black text-white hover:bg-neutral-800 text-xs sm:text-sm font-bold uppercase tracking-widest transition-all shadow-lg">
+                        Xác Nhận Đặt Lịch Ngay
+                    </button>
+                </form>
+
+                <!-- Thẻ Xác Nhận Lịch Hẹn VIP -->
+                <div id="booking-confirmation-card" class="hidden mt-8 rounded-3xl bg-black text-white p-6 sm:p-8 shadow-2xl space-y-4">
+                    <div class="flex items-center justify-between border-b border-white/15 pb-4">
+                        <div>
+                            <p class="text-[10px] uppercase tracking-[0.25em] text-neutral-400">LA HƯƠNG VIP RESERVATION</p>
+                            <h3 class="font-serif text-2xl font-bold">Đã Ghi Nhận Lịch Hẹn Của Bạn</h3>
+                        </div>
+                        <i data-lucide="check-circle-2" class="w-8 h-8 text-white"></i>
+                    </div>
+
+                    <div id="confirmation-details" class="space-y-1.5 text-xs sm:text-sm text-neutral-200"></div>
+
+                    <div class="pt-3 flex flex-wrap gap-3">
+                        <button type="button" onclick="copyBookingSummary()" class="px-5 py-2.5 rounded-full bg-white text-black text-xs font-bold uppercase tracking-wider hover:bg-neutral-200 transition-colors">
+                            Sao Chép Thông Tin
+                        </button>
+                        <a href="https://zalo.me/0366328128" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-full border border-white/30 text-white text-xs font-bold uppercase tracking-wider hover:bg-white/10 transition-colors">
+                            Gửi Qua Zalo Tiệm
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         FOOTER & KÍN ĐÁO NÚT QUẢN TRỊ (ADMIN LOCK ICON)
+    ====================================================================== -->
+    <footer class="border-t border-black/10 bg-neutral-50 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="text-center sm:text-left">
+                <p class="font-serif text-2xl font-bold text-black">LA HƯƠNG EYELASH</p>
+                <p class="text-xs text-neutral-500 mt-1" data-contact-address>102 Ngõ 72 Nguyễn Chí Thanh, Đống Đa, Hà Nội</p>
+                <p class="text-xs text-neutral-700 font-semibold mt-1">Hotline / Zalo: <a href="tel:0366328128" data-contact-phone class="underline">0366 328 128</a></p>
+            </div>
+
+            <div class="flex items-center gap-4 text-xs font-semibold text-neutral-600">
+                <a href="https://www.facebook.com/la.huong.782750" target="_blank" rel="noopener" class="hover:text-black">Facebook</a>
+                <span>•</span>
+                <a href="https://zalo.me/0366328128" target="_blank" rel="noopener" class="hover:text-black">Zalo</a>
+                <span>•</span>
+                <a href="https://www.tiktok.com/@noimidep.hanoi" target="_blank" rel="noopener" class="hover:text-black">TikTok</a>
+                <!-- Biểu tượng ổ khóa kín đáo mở Bảng Quản Trị -->
+                <button type="button" onclick="openAdminModal()" title="Quản trị hệ thống" class="ml-2 p-2 rounded-full text-neutral-400 hover:text-black hover:bg-black/5 transition-colors">
+                    <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         ADMIN MODAL (ĐĂNG NHẬP & BẢNG ĐIỀU KHIỂN CMS TOÀN DIỆN)
+    ====================================================================== -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border border-black/15 w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <!-- Header Modal -->
+            <div class="px-6 py-4 border-b border-black/10 flex items-center justify-between bg-neutral-50">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-black"></i>
+                    <h3 class="font-serif text-xl font-bold text-black">Quản Trị Hệ Thống La Hương</h3>
+                </div>
+                <button type="button" onclick="closeAdminModal()" class="p-2 rounded-full hover:bg-black/5 text-neutral-500 hover:text-black">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Form Đăng Nhập Admin -->
+            <div id="admin-login-box" class="p-8 max-w-md mx-auto w-full space-y-4">
+                <p class="text-xs text-neutral-500 text-center">Vui lòng đăng nhập tài khoản quản trị để chỉnh sửa nội dung và xem lịch hẹn.</p>
+                <div>
+                    <label class="block text-xs font-bold uppercase mb-1.5">Tài khoản</label>
+                    <input id="admin-username" type="text" placeholder="Nhập tài khoản..." class="w-full px-4 py-3 rounded-xl border border-black/20 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase mb-1.5">Mật khẩu</label>
+                    <input id="admin-password" type="password" placeholder="Nhập mật khẩu..." class="w-full px-4 py-3 rounded-xl border border-black/20 text-sm">
+                </div>
+                <p id="admin-login-error" class="hidden text-xs text-red-600 font-medium">Sai tài khoản hoặc mật khẩu!</p>
+                <button type="button" onclick="handleAdminLogin()" class="w-full py-3.5 rounded-full bg-black text-white text-xs font-bold uppercase tracking-wider hover:bg-neutral-800">
+                    Đăng Nhập Quản Trị
+                </button>
+            </div>
+
+            <!-- Giao diện Bảng Điều Khiển sau khi đăng nhập -->
+            <div id="admin-dashboard-box" class="hidden flex-1 flex flex-col overflow-hidden">
+                <!-- Tabs Quản Trị -->
+                <div class="px-6 py-3 border-b border-black/10 flex flex-wrap items-center justify-between gap-2 bg-white">
+                    <div class="flex flex-wrap gap-1.5">
+                        <button type="button" data-admtab="bookings" onclick="switchAdminTab('bookings')" class="adm-tab-btn px-4 py-2 rounded-full text-xs font-bold bg-black text-white">
+                            Lịch Hẹn (<span id="booking-count-badge">0</span>)
+                        </button>
+                        <button type="button" data-admtab="media" onclick="switchAdminTab('media')" class="adm-tab-btn px-4 py-2 rounded-full text-xs font-bold bg-neutral-100 text-neutral-600">
+                            Thay Ảnh Bìa & Tác Phẩm
+                        </button>
+                        <button type="button" data-admtab="texts" onclick="switchAdminTab('texts')" class="adm-tab-btn px-4 py-2 rounded-full text-xs font-bold bg-neutral-100 text-neutral-600">
+                            Sửa Chữ (Tự Dịch EN)
+                        </button>
+                        <button type="button" data-admtab="prices" onclick="switchAdminTab('prices')" class="adm-tab-btn px-4 py-2 rounded-full text-xs font-bold bg-neutral-100 text-neutral-600">
+                            Bảng Giá & Liên Hệ
+                        </button>
+                    </div>
+
+                    <button type="button" onclick="logoutAdmin()" class="px-3.5 py-1.5 rounded-full border border-red-200 text-red-600 hover:bg-red-50 text-xs font-semibold">
+                        Đăng Xuất
+                    </button>
+                </div>
+
+                <!-- Nội dung từng Tab Quản Trị -->
+                <div class="p-6 overflow-y-auto flex-1 space-y-6">
+                    <!-- Tab 1: Danh sách lịch hẹn -->
+                    <div id="adm-panel-bookings" class="adm-panel space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-bold text-sm text-black">Danh Sách Khách Đặt Lịch Trực Tuyến</h4>
+                            <button type="button" onclick="clearAllBookings()" class="px-3 py-1.5 rounded-lg bg-red-50 text-red-600 text-xs font-semibold hover:bg-red-100">
+                                Xóa Tất Cả
+                            </button>
+                        </div>
+                        <div id="admin-bookings-list" class="space-y-3"></div>
+                    </div>
+
+                    <!-- Tab 2: Thay ảnh bìa & ảnh bộ sưu tập -->
+                    <div id="adm-panel-media" class="adm-panel hidden space-y-6">
+                        <div class="rounded-2xl border border-black/15 p-5 bg-neutral-50 space-y-3">
+                            <h4 class="font-bold text-sm text-black">1. Thay Ảnh Bìa Trang Chủ (Hero Poster)</h4>
+                            <div class="flex flex-col sm:flex-row gap-3">
+                                <input type="file" accept="image/*" onchange="adminUploadHeroPoster(event)" class="text-xs file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-black file:text-white file:font-semibold">
+                                <div class="flex-1 flex gap-2">
+                                    <input id="adm-hero-url" type="text" placeholder="Hoặc dán link ảnh URL tại đây..." class="flex-1 px-3 py-2 rounded-xl border border-black/20 text-xs bg-white">
+                                    <button type="button" onclick="adminSaveHeroUrl()" class="px-4 py-2 rounded-xl bg-black text-white text-xs font-semibold">Lưu Link</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <h4 class="font-bold text-sm text-black">2. Thay Ảnh & Tên 6 Mẫu Trong Bộ Sưu Tập Tác Phẩm</h4>
+                            <div id="admin-gallery-editor-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: Sửa văn bản (Tự dịch sang tiếng Anh) -->
+                    <div id="adm-panel-texts" class="adm-panel hidden space-y-4">
+                        <div class="rounded-xl bg-neutral-100 p-3.5 text-xs text-neutral-700">
+                            💡 Chỉ cần nhập nội dung bằng <strong>Tiếng Việt</strong>, hệ thống sẽ tự động dịch sang <strong>Tiếng Anh</strong> khi bấm Lưu.
+                        </div>
+                        <div id="admin-text-fields-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+                        <button id="btn-save-texts" type="button" onclick="saveAdminTexts()" class="px-6 py-3 rounded-full bg-black text-white text-xs font-bold uppercase tracking-wider">
+                            <span>Lưu & Tự Động Dịch Sang Tiếng Anh</span>
+                        </button>
+                    </div>
+
+                    <!-- Tab 4: Sửa thông tin liên hệ & Bảng giá -->
+                    <div id="adm-panel-prices" class="adm-panel hidden space-y-6">
+                        <div class="rounded-2xl border border-black/15 p-5 bg-neutral-50 space-y-4">
+                            <h4 class="font-bold text-sm text-black">Thông Tin Liên Hệ & Mạng Xã Hội</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                                <div>
+                                    <label class="block font-bold mb-1">Số điện thoại / Zalo</label>
+                                    <input id="adm-cfg-phone" type="text" class="w-full px-3 py-2 rounded-xl border border-black/20 bg-white">
+                                </div>
+                                <div>
+                                    <label class="block font-bold mb-1">Địa chỉ tiệm</label>
+                                    <input id="adm-cfg-address" type="text" class="w-full px-3 py-2 rounded-xl border border-black/20 bg-white">
+                                </div>
+                                <div>
+                                    <label class="block font-bold mb-1">Link Facebook</label>
+                                    <input id="adm-cfg-fb" type="text" class="w-full px-3 py-2 rounded-xl border border-black/20 bg-white">
+                                </div>
+                                <div>
+                                    <label class="block font-bold mb-1">Link TikTok</label>
+                                    <input id="adm-cfg-tiktok" type="text" class="w-full px-3 py-2 rounded-xl border border-black/20 bg-white">
+                                </div>
+                            </div>
+                            <button type="button" onclick="saveAdminContact()" class="px-5 py-2.5 rounded-full bg-black text-white text-xs font-bold uppercase">
+                                Lưu Thông Tin Liên Hệ
+                            </button>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h4 class="font-bold text-sm text-black">Chỉnh Sửa Bảng Giá Chất Liệu Mi</h4>
+                            <div id="admin-service-editor-list" class="space-y-4"></div>
+                        </div>
+
+                        <div class="pt-4 border-t border-black/10 flex justify-end">
+                            <button type="button" onclick="resetAllCustomContent()" class="px-4 py-2 rounded-xl border border-red-200 text-red-600 text-xs font-semibold hover:bg-red-50">
+                                Khôi Phục Nội Dung Mặc Định Ban Đầu
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Thông Báo Nhẹ Nhàng -->
+    <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-6 py-3.5 rounded-full bg-black text-white text-xs font-medium shadow-2xl flex items-center gap-2">
+        <i data-lucide="check" class="w-4 h-4 text-white"></i>
+        <span id="toast-message">Thông báo</span>
+    </div>
+
+    <!-- =====================================================================
+         CLOUD SYNC MODULE (FIREBASE AUTH + FIRESTORE REAL-TIME)
+    ====================================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, addDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const userFirebaseConfig = {
+            apiKey: "AIzaSyBniHYsRP45eUhaRNem4earTTh_7YG_Yeo",
+            authDomain: "lahuongeyelash.firebaseapp.com",
+            projectId: "lahuongeyelash",
+            storageBucket: "lahuongeyelash.firebasestorage.app",
+            messagingSenderId: "581671544885",
+            appId: "1:581671544885:web:4d55f30a19aef85375e97c",
+            measurementId: "G-CXHTDY13HX"
+        };
+
+        const firebaseConfig = typeof __firebase_config !== 'undefined'
+            ? JSON.parse(__firebase_config)
+            : userFirebaseConfig;
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'lahuongeyelash-studio';
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let currentUser = null;
+        window.cloudBookings = [];
+        window.isCloudReady = false;
+
+        async function initCloudSync() {
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+                window.isCloudReady = true;
+            } catch (err) {
+                console.warn("Firebase Auth info:", err.message);
+                window.isCloudReady = true;
+            }
+
+            // Lắng nghe thời gian thực: Lịch hẹn khách đặt
+            const bookingsCol = collection(db, 'artifacts', appId, 'public', 'data', 'bookings');
+            onSnapshot(bookingsCol, (snapshot) => {
+                const list = [];
+                snapshot.forEach((docSnap) => {
+                    list.push({ docId: docSnap.id, ...docSnap.data() });
+                });
+                list.sort((a, b) => (b.id || 0) - (a.id || 0));
+                window.cloudBookings = list;
+                if (typeof window.updateBookingBadge === 'function') window.updateBookingBadge();
+                if (typeof window.renderAdminBookings === 'function') window.renderAdminBookings();
+            }, (error) => {
+                console.warn("Bookings listener warning:", error.message);
+            });
+
+            // Lắng nghe thời gian thực: Nội dung CMS (Chữ, Giá, Gallery)
+            const cmsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'cms', 'main_content');
+            onSnapshot(cmsDocRef, (docSnap) => {
+                if (docSnap.exists() && typeof window.applyCloudCmsData === 'function') {
+                    window.applyCloudCmsData(docSnap.data());
+                }
+            }, (error) => {
+                console.warn("CMS listener warning:", error.message);
+            });
+
+            // Lắng nghe thời gian thực: Thông tin liên hệ
+            const contactDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'cms', 'contact_info');
+            onSnapshot(contactDocRef, (docSnap) => {
+                if (docSnap.exists() && typeof window.applyCustomContact === 'function') {
+                    window.applyCustomContact(docSnap.data());
+                }
+            }, (error) => {
+                console.warn("Contact listener warning:", error.message);
+            });
+
+            // Lắng nghe thời gian thực: Ảnh bìa Hero Poster
+            const posterDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'cms', 'hero_poster');
+            onSnapshot(posterDocRef, (docSnap) => {
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    if (data && data.src && typeof window.applyHeroPosterDom === 'function') {
+                        window.applyHeroPosterDom(data.src);
+                    }
+                }
+            }, (error) => {
+                console.warn("Poster listener warning:", error.message);
+            });
+        }
+
+        window.cloudAddBooking = async function(bookingObj) {
+            try {
+                const bookingsCol = collection(db, 'artifacts', appId, 'public', 'data', 'bookings');
+                const docRef = await addDoc(bookingsCol, bookingObj);
+                return docRef.id;
+            } catch (e) {
+                console.error("Add booking error:", e);
+                return false;
+            }
+        };
+
+        window.cloudDeleteBooking = async function(docId) {
+            if (!docId) return;
+            try {
+                const itemRef = doc(db, 'artifacts', appId, 'public', 'data', 'bookings', docId);
+                await deleteDoc(itemRef);
+            } catch (e) {
+                console.error("Delete booking error:", e);
+            }
+        };
+
+        window.cloudClearAllBookings = async function() {
+            try {
+                for (const b of window.cloudBookings) {
+                    if (b.docId) {
+                        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'bookings', b.docId));
+                    }
+                }
+            } catch (e) {
+                console.error("Clear bookings error:", e);
+            }
+        };
+
+        window.cloudSaveCms = async function(payload) {
+            try {
+                const cmsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'cms', 'main_content');
+                await setDoc(cmsDocRef, payload);
+                return true;
+            } catch (e) {
+                console.error("Save CMS error:", e);
+                return false;
+            }
+        };
+
+        window.cloudSaveContact = async function(cfg) {
+            try {
+                const contactDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'cms', 'contact_info');
+                await setDoc(contactDocRef, cfg);
+                return true;
+            } catch (e) {
+                console.error("Save contact error:", e);
+                return false;
+            }
+        };
+
+        window.cloudSavePoster = async function(src) {
+            try {
+                const posterDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'cms', 'hero_poster');
+                await setDoc(posterDocRef, { src, updatedAt: Date.now() });
+                return true;
+            } catch (e) {
+                console.error("Save poster error:", e);
+                return false;
+            }
+        };
+
+        window.cloudResetAll = async function() {
+            try {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'cms', 'main_content'));
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'cms', 'contact_info'));
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'cms', 'hero_poster'));
+            } catch (e) {
+                console.error("Reset cloud error:", e);
+            }
+        };
+
+        initCloudSync();
+    </script>
+
+    <!-- =====================================================================
+         JAVASCRIPT LOGIC, BILINGUAL SYSTEM & CMS CONTROLLERS
+    ====================================================================== -->
+    <script>
+        let currentLang = 'vi';
+        let currentTier = 'specialist';
+        let currentGalleryFilter = 'all';
+        let lastBookingText = '';
+        window.cloudBookings = window.cloudBookings || [];
+        window.cachedContactCfg = {};
+
+        // Dịch tự động Tiếng Việt -> Tiếng Anh
+        async function autoTranslateViToEn(text) {
+            if (!text || typeof text !== 'string') return '';
+            const trimmed = text.trim();
+            if (!trimmed) return '';
+            try {
+                const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=vi&tl=en&dt=t&q=${encodeURIComponent(trimmed)}`;
+                const res = await fetch(url);
+                if (!res.ok) return trimmed;
+                const data = await res.json();
+                if (Array.isArray(data) && Array.isArray(data[0])) {
+                    return data[0].map(part => part[0]).join('');
+                }
+                return trimmed;
+            } catch (e) {
+                return trimmed;
+            }
+        }
+
+        // Áp dụng thông tin liên hệ tùy chỉnh lên toàn trang
+        function applyCustomContact(cfg) {
+            if (!cfg) return;
+            window.cachedContactCfg = cfg;
+            const phoneRaw = (cfg.phone || '0366328128').replace(/\s+/g, '');
+            const phoneDisplay = phoneRaw.length === 10
+                ? `${phoneRaw.slice(0, 4)} ${phoneRaw.slice(4, 7)} ${phoneRaw.slice(7)}`
+                : phoneRaw;
+            const address = cfg.address || '102 Ngõ 72 Nguyễn Chí Thanh, Đống Đa, Hà Nội';
+            const fbUrl = cfg.fb || 'https://www.facebook.com/la.huong.782750';
+            const tiktokUrl = cfg.tiktok || 'https://www.tiktok.com/@noimidep.hanoi';
+            const zaloUrl = `https://zalo.me/${phoneRaw}`;
+
+            document.querySelectorAll('[data-contact-phone]').forEach(el => {
+                el.textContent = phoneDisplay;
+                if (el.tagName === 'A') el.href = `tel:${phoneRaw}`;
+            });
+            document.querySelectorAll('[data-contact-address]').forEach(el => {
+                el.textContent = address;
+            });
+            document.querySelectorAll('a[href*="zalo.me"]').forEach(el => {
+                el.href = zaloUrl;
+            });
+            document.querySelectorAll('a[href^="tel:"]').forEach(el => {
+                el.href = `tel:${phoneRaw}`;
+            });
+            document.querySelectorAll('a[href*="facebook.com"]').forEach(el => {
+                el.href = fbUrl;
+            });
+            document.querySelectorAll('a[href*="tiktok.com"]').forEach(el => {
+                el.href = tiktokUrl;
+            });
+        }
+        window.applyCustomContact = applyCustomContact;
+
+        // Nén ảnh tự động trước khi lưu lên Cloud
+        function compressImageFile(file, maxWidth = 1280, quality = 0.82) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const img = new Image();
+                    img.onload = function() {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = reject;
+                    img.src = event.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Từ điển song ngữ Việt - Anh
+        const I18N_DICT = {
+            vi: {
+                nav_home: 'Trang Chủ',
+                nav_services: 'Dịch Vụ & Khóa Học',
+                nav_gallery: 'Tác Phẩm',
+                nav_about: 'Giới Thiệu',
+                nav_reviews: 'Đánh Giá',
+                nav_book: 'Book Now',
+                hero_badge: 'HANOI LUXURY LASH STUDIO & ACADEMY',
+                hero_subtitle: 'Nghệ thuật nối mi thiết kế thủ công & đào tạo chuyên nghiệp bởi Master La Hương.',
+                hero_cta: 'Đặt Lịch Ngay',
+                hero_cta2: 'Xem Bảng Giá',
+                services_kicker: 'DỊCH VỤ & ĐÀO TẠO',
+                services_title: 'Bảng Giá Chất Liệu Mi & Khóa Học',
+                tab_lash_service: '1. Dịch Vụ Nối Mi',
+                tab_academy_course: '2. Khóa Học Nối Mi',
+                tier_spec_title: 'Chuyên Viên Tiệm',
+                tier_spec_desc: 'Tay nghề chuẩn xác, tỉ mỉ từng sợi mi',
+                tier_master_title: 'Master La Hương',
+                tier_master_desc: 'Trực tiếp thiết kế & thực hiện (+100K/bộ)',
+                gallery_kicker: 'BỘ SƯU TẬP TÁC PHẨM',
+                gallery_title: 'Các Dáng Mi Thiết Kế Nổi Bật',
+                about_kicker: 'VỀ LA HƯƠNG LASHROOM',
+                about_title: 'Nâng Tầm Vẻ Đẹp Đôi Mắt Của Bạn',
+                about_desc: 'Tại La Hương Eyelash Extension, mỗi bộ mi là một tác phẩm được đo ni đóng giày riêng theo tỷ lệ khuôn mặt và dáng mắt của từng khách hàng. Sử dụng chất liệu sợi mi cao cấp siêu nhẹ, keo nối chuẩn an toàn không cay cộm và bền đẹp từ 4–6 tuần.',
+                reviews_kicker: 'KHÁCH HÀNG NÓI GÌ',
+                reviews_title: 'Đánh Giá Thực Tế Từ Khách Hàng',
+                book_kicker: 'ĐẶT LỊCH TRỰC TUYẾN',
+                book_title: 'Book Now — Giữ Chỗ Trước'
+            },
+            en: {
+                nav_home: 'Home',
+                nav_services: 'Services & Courses',
+                nav_gallery: 'Our Gallery',
+                nav_about: 'About Us',
+                nav_reviews: 'Reviews',
+                nav_book: 'Book Now',
+                hero_badge: 'HANOI LUXURY LASH STUDIO & ACADEMY',
+                hero_subtitle: 'Bespoke luxury eyelash extensions & professional lash academy by Master La Huong.',
+                hero_cta: 'Book Appointment',
+                hero_cta2: 'View Price List',
+                services_kicker: 'SERVICES & ACADEMY',
+                services_title: 'Lash Materials & Training Courses',
+                tab_lash_service: '1. Eyelash Services',
+                tab_academy_course: '2. Training Courses',
+                tier_spec_title: 'Senior Stylist',
+                tier_spec_desc: 'Precise, delicate lash artistry',
+                tier_master_title: 'Master La Huong',
+                tier_master_desc: 'Directly styled by Master (+100K/set)',
+                gallery_kicker: 'OUR PORTFOLIO',
+                gallery_title: 'Signature Lash Designs',
+                about_kicker: 'ABOUT LA HUONG LASHROOM',
+                about_title: 'Elevate Your Natural Eye Beauty',
+                about_desc: 'At La Huong Eyelash Extension, every lash set is custom-mapped to complement your unique facial proportions and eye shape. Using ultra-lightweight premium fibers and gentle, safe adhesives for 4–6 weeks of effortless retention.',
+                reviews_kicker: 'CLIENT TESTIMONIALS',
+                reviews_title: 'Verified Client Reviews',
+                book_kicker: 'ONLINE RESERVATION',
+                book_title: 'Book Now — Reserve Your Spot'
+            }
+        };
+
+        // Bảng giá chất liệu mi (Đồng giá mọi dáng mi, Master +100K/bộ)
+        const SERVICES_DATA = {
+            specialist: [
+                {
+                    name_vi: 'Mi Lụa Hàn',
+                    name_en: 'Korean Silk Lashes',
+                    price: '280K – 320K',
+                    duration_vi: '60 – 75 phút • Mọi dáng mi tự chọn',
+                    duration_en: '60 – 75 mins • Any lash style included',
+                    desc_vi: 'Sợi mi lụa mềm mại tự nhiên, đen tuyền nhẹ mắt, phù hợp đi học và đi làm hằng ngày.',
+                    desc_en: 'Soft, natural Korean silk fibers with lightweight comfort for everyday elegance.'
+                },
+                {
+                    name_vi: 'Mi Lông Thỏ',
+                    name_en: 'Cashmere Mink Lashes',
+                    price: '350K – 400K',
+                    duration_vi: '75 – 90 phút • Mọi dáng mi tự chọn',
+                    duration_en: '75 – 90 mins • Any lash style included',
+                    desc_vi: 'Chất liệu sợi lông thỏ siêu mịn, bắt sáng nhẹ tạo hiệu ứng long lanh cuốn hút.',
+                    desc_en: 'Ultra-plush cashmere mink fibers creating a soft, fluttery, and luminous finish.'
+                },
+                {
+                    name_vi: 'Mi Mix Màu',
+                    name_en: 'Color Ombre / Accent Lashes',
+                    price: '30K – 450K',
+                    duration_vi: '75 – 90 phút • Điểm màu hoặc Full set',
+                    duration_en: '75 – 90 mins • Accent tips or Full set',
+                    desc_vi: 'Điểm sợi màu nâu tây, khói, hồng pastel hoặc xanh thời thượng tôn màu mắt.',
+                    desc_en: 'Custom brown, ash, pastel, or vibrant accent lashes tailored to your eye tone.'
+                },
+                {
+                    name_vi: 'Mi Trung Hoa',
+                    name_en: 'Douyin / Chinese Style Lashes',
+                    price: '400K – 450K',
+                    duration_vi: '90 phút • Dáng Douyin / Tiểu thư / Katun',
+                    duration_en: '90 mins • Douyin / Wispy / Katun mapping',
+                    desc_vi: 'Kỹ thuật tạo trụ sắc nét xen kẽ sợi tơ bay bổng chuẩn phong cách Douyin hot trend.',
+                    desc_en: 'Signature wispy spikes blended with airy lashes for a doll-like Douyin gaze.'
+                },
+                {
+                    name_vi: 'Mi Tơ Thỏ Trung Hoa',
+                    name_en: 'Premium Douyin Cashmere Lashes',
+                    price: '450K – 500K',
+                    duration_vi: '90 – 105 phút • Siêu nhẹ không cộm',
+                    duration_en: '90 – 105 mins • Featherlight zero-weight feel',
+                    desc_vi: 'Kết hợp sợi tơ thỏ cao cấp nhất cùng kỹ thuật thiết kế Trung Hoa siêu bền, siêu nhẹ.',
+                    desc_en: 'Finest cashmere silk fibers crafted with advanced Douyin mapping for maximum retention.'
+                },
+                {
+                    name_vi: 'Mi Châu Âu (Volume)',
+                    name_en: 'European Mega Volume Lashes',
+                    price: '550K – 600K',
+                    duration_vi: '90 – 120 phút • Dày sắc sảo quyến rũ',
+                    duration_en: '90 – 120 mins • Glamorous full volume',
+                    desc_vi: 'Kỹ thuật tạo fan 2 nhíp chuẩn Châu Âu dày bồng bềnh nhưng vẫn bảo vệ mi thật tuyệt đối.',
+                    desc_en: 'Handcrafted multi-dimensional volume fans for bold, red-carpet eye definition.'
+                }
+            ],
+            master: [
+                {
+                    name_vi: 'Mi Lụa Hàn (Master La Hương)',
+                    name_en: 'Korean Silk Lashes (Master La Huong)',
+                    price: '380K – 420K',
+                    duration_vi: '60 – 75 phút • Master trực tiếp thiết kế',
+                    duration_en: '60 – 75 mins • Styled by Master La Huong',
+                    desc_vi: 'Trực tiếp Master La Hương đo dáng mắt và thực hiện bằng sợi lụa Hàn cao cấp (+100K/bộ).',
+                    desc_en: 'Custom eye-mapped and applied directly by Master La Huong (+100K/set).'
+                },
+                {
+                    name_vi: 'Mi Lông Thỏ (Master La Hương)',
+                    name_en: 'Cashmere Mink Lashes (Master La Huong)',
+                    price: '450K – 500K',
+                    duration_vi: '75 – 90 phút • Master trực tiếp thiết kế',
+                    duration_en: '75 – 90 mins • Styled by Master La Huong',
+                    desc_vi: 'Trực tiếp Master La Hương thiết kế dáng mi độc bản với sợi lông thỏ siêu mịn (+100K/bộ).',
+                    desc_en: 'Bespoke cashmere lash design crafted by Master La Huong (+100K/set).'
+                },
+                {
+                    name_vi: 'Mi Mix Màu (Master La Hương)',
+                    name_en: 'Color Accent Lashes (Master La Huong)',
+                    price: '130K – 550K',
+                    duration_vi: '75 – 90 phút • Master phối màu nghệ thuật',
+                    duration_en: '75 – 90 mins • Artistic color blending by Master',
+                    desc_vi: 'Phối màu nghệ thuật theo tone da và trang điểm dưới bàn tay Master La Hương (+100K/bộ).',
+                    desc_en: 'Custom artistic color blending tailored to your complexion by Master La Huong (+100K/set).'
+                },
+                {
+                    name_vi: 'Mi Trung Hoa (Master La Hương)',
+                    name_en: 'Douyin Style Lashes (Master La Huong)',
+                    price: '500K – 550K',
+                    duration_vi: '90 phút • Dáng mi thương hiệu La Hương',
+                    duration_en: '90 mins • Signature La Huong Douyin Set',
+                    desc_vi: 'Dòng mi làm nên tên tuổi La Hương — trụ mi sắc nét, bay bổng và giữ độ bền vượt trội (+100K/bộ).',
+                    desc_en: 'La Huong’s signature Douyin mapping with airy spikes and superior retention (+100K/set).'
+                },
+                {
+                    name_vi: 'Mi Tơ Thỏ Trung Hoa (Master La Hương)',
+                    name_en: 'Premium Douyin Cashmere (Master La Huong)',
+                    price: '550K – 600K',
+                    duration_vi: '90 – 105 phút • Đỉnh cao thiết kế mi',
+                    duration_en: '90 – 105 mins • Couture lash artistry',
+                    desc_vi: 'Trải nghiệm chất liệu tơ thỏ thượng hạng kết hợp kỹ thuật thiết kế độc quyền của Master (+100K/bộ).',
+                    desc_en: 'Ultimate luxury cashmere fibers paired with Master La Huong’s bespoke mapping (+100K/set).'
+                },
+                {
+                    name_vi: 'Mi Châu Âu (Master La Hương)',
+                    name_en: 'European Volume (Master La Huong)',
+                    price: '650K – 700K',
+                    duration_vi: '90 – 120 phút • Volume sắc sảo chuẩn quốc tế',
+                    duration_en: '90 – 120 mins • International standard volume',
+                    desc_vi: 'Fan mi bung đều hoàn hảo, tạo chiều sâu hút hồn cho đôi mắt sắc sảo (+100K/bộ).',
+                    desc_en: 'Symmetrical handcrafted volume fans for dramatic, captivating eye depth (+100K/set).'
+                }
+            ]
+        };
+
+        // Bộ sưu tập tác phẩm
+        const GALLERY_ITEMS = [
+            {
+                category: 'douyin',
+                title_vi: 'Mi Thiết Kế Douyin Trụ Bay',
+                title_en: 'Airy Spikes Douyin Design',
+                sub_vi: 'Chất liệu Mi Tơ Thỏ Trung Hoa • Độ cong C/CC',
+                sub_en: 'Douyin Cashmere Fibers • C/CC Curl',
+                defaultImg: 'https://images.unsplash.com/photo-1583001931096-959e9a1a6223?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                category: 'natural',
+                title_vi: 'Mi Lụa Hàn Tự Nhiên Trong Veo',
+                title_en: 'Natural Korean Silk Wispy',
+                sub_vi: 'Chất liệu Mi Lụa Hàn • Dáng tự nhiên',
+                sub_en: 'Korean Silk • Natural Eye Mapping',
+                defaultImg: 'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                category: 'volume',
+                title_vi: 'Mi Volume Châu Âu Quyến Rũ',
+                title_en: 'Glamorous European Volume',
+                sub_vi: 'Chất liệu Mi Châu Âu • Fan 4D–6D siêu mịn',
+                sub_en: 'European Lashes • 4D–6D Handmade Fans',
+                defaultImg: 'https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                category: 'douyin',
+                title_vi: 'Mi Katun Mắt Mèo Sắc Sảo',
+                title_en: 'Cat-Eye Katun Wispy Set',
+                sub_vi: 'Chất liệu Mi Trung Hoa • Kéo dài đuôi mắt',
+                sub_en: 'Chinese Style Fibers • Elongated Cat-Eye',
+                defaultImg: 'https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                category: 'natural',
+                title_vi: 'Mi Lông Thỏ Nâu Tây Nhẹ Nhàng',
+                title_en: 'Soft Mocha Cashmere Mink',
+                sub_vi: 'Chất liệu Mi Mix Màu • Tone nâu tây tôn da',
+                sub_en: 'Color Accent • Warm Mocha Tone',
+                defaultImg: 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                category: 'volume',
+                title_vi: 'Mi Thiết Kế Đuôi Cá Sang Trọng',
+                title_en: 'Luxury Fishtail Designer Lashes',
+                sub_vi: 'Chất liệu Mi Tơ Thỏ Trung Hoa • Master La Hương',
+                sub_en: 'Douyin Cashmere • Styled by Master La Huong',
+                defaultImg: 'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80'
+            }
+        ];
+
+        function setLanguage(lang) {
+            currentLang = lang === 'en' ? 'en' : 'vi';
+            document.documentElement.lang = currentLang;
+
+            const dict = I18N_DICT[currentLang] || I18N_DICT.vi;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.textContent = dict[key];
+                }
+            });
+
+            document.querySelectorAll('.lang-btn-vi').forEach(btn => {
+                btn.classList.toggle('bg-black', currentLang === 'vi');
+                btn.classList.toggle('text-white', currentLang === 'vi');
+                btn.classList.toggle('text-neutral-500', currentLang !== 'vi');
+            });
+            document.querySelectorAll('.lang-btn-en').forEach(btn => {
+                btn.classList.toggle('bg-black', currentLang === 'en');
+                btn.classList.toggle('text-white', currentLang === 'en');
+                btn.classList.toggle('text-neutral-500', currentLang !== 'en');
+            });
+
+            renderServices(currentTier);
+            renderGallery(currentGalleryFilter);
+        }
+        window.setLanguage = setLanguage;
+
+        function navigateTo(pageId) {
+            const pages = document.querySelectorAll('.page-section');
+            pages.forEach(sec => {
+                if (sec.id === `page-${pageId}` || sec.id === pageId) {
+                    sec.classList.remove('hidden');
+                } else {
+                    sec.classList.add('hidden');
+                }
+            });
+
+            document.querySelectorAll('[data-nav]').forEach(link => {
+                const target = link.getAttribute('data-nav');
+                if (target === pageId) {
+                    link.classList.add('text-black', 'font-bold');
+                    link.classList.remove('text-neutral-500');
+                } else {
+                    link.classList.remove('text-black', 'font-bold');
+                    link.classList.add('text-neutral-500');
+                }
+            });
+
+            closeMobileDrawer();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        window.navigateTo = navigateTo;
+
+        function switchServiceMainTab(tabName) {
+            const lashBox = document.getElementById('subtab-lash-content');
+            const courseBox = document.getElementById('subtab-course-content');
+            const btnLash = document.getElementById('btn-subtab-lash');
+            const btnCourse = document.getElementById('btn-subtab-course');
+
+            if (tabName === 'courses') {
+                if (lashBox) lashBox.classList.add('hidden');
+                if (courseBox) courseBox.classList.remove('hidden');
+                if (btnCourse) btnCourse.className = 'px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-black text-white transition-all';
+                if (btnLash) btnLash.className = 'px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-neutral-100 text-neutral-600 hover:text-black transition-all';
+            } else {
+                if (courseBox) courseBox.classList.add('hidden');
+                if (lashBox) lashBox.classList.remove('hidden');
+                if (btnLash) btnLash.className = 'px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-black text-white transition-all';
+                if (btnCourse) btnCourse.className = 'px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-neutral-100 text-neutral-600 hover:text-black transition-all';
+            }
+        }
+        window.switchServiceMainTab = switchServiceMainTab;
+
+        function switchPriceTier(tier) {
+            currentTier = tier === 'master' ? 'master' : 'specialist';
+            const btnSpec = document.getElementById('tier-btn-specialist');
+            const btnMaster = document.getElementById('tier-btn-master');
+            if (btnSpec && btnMaster) {
+                if (currentTier === 'master') {
+                    btnMaster.className = 'p-4 sm:p-5 rounded-2xl border-2 border-black bg-black text-white text-left transition-all cursor-pointer';
+                    btnSpec.className = 'p-4 sm:p-5 rounded-2xl border border-black/15 bg-white text-black hover:border-black transition-all text-left cursor-pointer';
+                } else {
+                    btnSpec.className = 'p-4 sm:p-5 rounded-2xl border-2 border-black bg-black text-white text-left transition-all cursor-pointer';
+                    btnMaster.className = 'p-4 sm:p-5 rounded-2xl border border-black/15 bg-white text-black hover:border-black transition-all text-left cursor-pointer';
+                }
+            }
+            renderServices(currentTier);
+        }
+        window.switchPriceTier = switchPriceTier;
+
+        function renderServices(tier = 'specialist') {
+            const container = document.getElementById('services-grid');
+            if (!container) return;
+            const list = SERVICES_DATA[tier] || SERVICES_DATA.specialist;
+            const bookLabel = currentLang === 'vi' ? 'Đặt Lịch Mẫu Này' : 'Book This Set';
+
+            container.innerHTML = list.map((item) => {
+                const name = currentLang === 'vi' ? item.name_vi : item.name_en;
+                const dur = currentLang === 'vi' ? item.duration_vi : item.duration_en;
+                const desc = currentLang === 'vi' ? item.desc_vi : item.desc_en;
+                const safeServiceVal = `${name} (${item.price})`.replace(/'/g, "\\'");
+                return `
+                    <div class="rounded-3xl border border-black/10 bg-white p-6 sm:p-7 flex flex-col justify-between hover:border-black/40 hover:shadow-lg transition-all">
+                        <div>
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <h3 class="font-serif text-xl sm:text-2xl font-semibold text-black">${name}</h3>
+                                <span class="px-3.5 py-1.5 rounded-full bg-black text-white text-xs sm:text-sm font-bold whitespace-nowrap">${item.price}</span>
+                            </div>
+                            <p class="text-xs font-medium text-neutral-500 mb-3">${dur}</p>
+                            <p class="text-sm text-neutral-600 leading-relaxed mb-6">${desc}</p>
+                        </div>
+                        <button type="button" onclick="selectServiceAndBook('${safeServiceVal}', '${tier}')" class="w-full py-3 rounded-full border border-black text-black hover:bg-black hover:text-white text-xs font-semibold uppercase tracking-wider transition-colors">
+                            ${bookLabel}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+        window.renderServices = renderServices;
+
+        function selectServiceAndBook(serviceLabel, tier = 'specialist') {
+            navigateTo('book');
+            const radioSpec = document.querySelector('input[name="specialist"][value*="Chuyên Viên"]');
+            const radioMaster = document.querySelector('input[name="specialist"][value*="Master"]');
+            if (tier === 'master' && radioMaster) radioMaster.checked = true;
+            if (tier === 'specialist' && radioSpec) radioSpec.checked = true;
+
+            const selectEl = document.getElementById('service-select');
+            if (selectEl) {
+                let matched = false;
+                for (let i = 0; i < selectEl.options.length; i++) {
+                    if (selectEl.options[i].value === serviceLabel) {
+                        selectEl.selectedIndex = i;
+                        matched = true;
+                        break;
+                    }
+                }
+                if (!matched) {
+                    const opt = document.createElement('option');
+                    opt.value = serviceLabel;
+                    opt.textContent = serviceLabel;
+                    selectEl.insertBefore(opt, selectEl.firstChild);
+                    selectEl.selectedIndex = 0;
+                }
+            }
+        }
+        window.selectServiceAndBook = selectServiceAndBook;
+
+        function filterGallery(category) {
+            currentGalleryFilter = category || 'all';
+            document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
+                const cat = btn.getAttribute('data-filter');
+                if (cat === currentGalleryFilter) {
+                    btn.className = 'gallery-filter-btn px-5 py-2 rounded-full text-xs font-semibold bg-black text-white transition-all';
+                } else {
+                    btn.className = 'gallery-filter-btn px-5 py-2 rounded-full text-xs font-semibold bg-neutral-100 text-neutral-600 hover:text-black transition-all';
+                }
+            });
+            renderGallery(currentGalleryFilter);
+        }
+        window.filterGallery = filterGallery;
+
+        function renderGallery(filter = 'all') {
+            const grid = document.getElementById('gallery-grid');
+            if (!grid) return;
+            const filtered = filter === 'all'
+                ? GALLERY_ITEMS
+                : GALLERY_ITEMS.filter(item => item.category === filter);
+
+            grid.innerHTML = filtered.map(item => {
+                const title = currentLang === 'vi' ? item.title_vi : item.title_en;
+                const sub = currentLang === 'vi' ? item.sub_vi : item.sub_en;
+                const imgSrc = item.customImg || item.defaultImg;
+                return `
+                    <div class="group rounded-3xl overflow-hidden border border-black/10 bg-white shadow-sm hover:shadow-xl transition-all">
+                        <div class="aspect-[4/5] overflow-hidden bg-neutral-100">
+                            <img src="${imgSrc}" alt="${title}" onerror="this.src='https://placehold.co/600x750/111111/FFFFFF?text=La+Huong+Lash'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-serif text-lg font-semibold text-black mb-1">${title}</h3>
+                            <p class="text-xs text-neutral-500">${sub}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        window.renderGallery = renderGallery;
+
+        function openMobileDrawer() {
+            const drawer = document.getElementById('mobile-menu-drawer');
+            const backdrop = document.getElementById('mobile-menu-backdrop');
+            if (backdrop) backdrop.classList.remove('hidden');
+            if (drawer) drawer.classList.remove('-translate-x-full');
+        }
+
+        function closeMobileDrawer() {
+            const drawer = document.getElementById('mobile-menu-drawer');
+            const backdrop = document.getElementById('mobile-menu-backdrop');
+            if (drawer) drawer.classList.add('-translate-x-full');
+            if (backdrop) backdrop.classList.add('hidden');
+        }
+        window.openMobileDrawer = openMobileDrawer;
+        window.closeMobileDrawer = closeMobileDrawer;
+
+        // Form đặt lịch
+        const bookingForm = document.getElementById('booking-form');
+        if (bookingForm) {
+            bookingForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+
+                const specialistEl = document.querySelector('input[name="specialist"]:checked');
+                const specialist = specialistEl ? specialistEl.value : 'Chuyên Viên Tiệm';
+                const service = document.getElementById('service-select').value;
+                const dateRaw = document.getElementById('booking-date').value;
+                const time = document.getElementById('booking-time').value;
+                const name = document.getElementById('client-name').value.trim();
+                const phone = document.getElementById('client-phone').value.trim();
+                const note = document.getElementById('client-note').value.trim();
+
+                const dateParts = dateRaw.split('-');
+                const formattedDate = dateParts.length === 3 ? `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}` : dateRaw;
+
+                const bookingObj = {
+                    id: Date.now(),
+                    specialist,
+                    service,
+                    date: formattedDate,
+                    time,
+                    name,
+                    phone,
+                    note: note || 'Không có ghi chú',
+                    createdAt: new Date().toLocaleString('vi-VN')
+                };
+
+                let savedId = false;
+                if (typeof window.cloudAddBooking === 'function') {
+                    savedId = await window.cloudAddBooking(bookingObj);
+                }
+
+                if (!savedId) {
+                    window.cloudBookings.unshift({ docId: 'local_' + bookingObj.id, ...bookingObj });
+                    updateBookingBadge();
+                    renderAdminBookings();
+                }
+
+                const addrText = (window.cachedContactCfg && window.cachedContactCfg.address) || '102 Ngõ 72 Nguyễn Chí Thanh';
+                lastBookingText = `✨ ĐẶT LỊCH LA HƯƠNG EYELASH ✨\n- Khách hàng: ${name}\n- SĐT: ${phone}\n- Thực hiện: ${specialist}\n- Dịch vụ: ${service}\n- Thời gian: ${time} ngày ${formattedDate}\n- Ghi chú: ${bookingObj.note}\n- Địa chỉ: ${addrText}`;
+
+                const card = document.getElementById('booking-confirmation-card');
+                const details = document.getElementById('confirmation-details');
+                if (details && card) {
+                    details.innerHTML = `
+                        <p><span class="text-neutral-400">Khách hàng:</span> <strong class="text-white">${name}</strong> (${phone})</p>
+                        <p><span class="text-neutral-400">Người thực hiện:</span> <strong class="text-white">${specialist}</strong></p>
+                        <p><span class="text-neutral-400">Dịch vụ:</span> <strong class="text-white">${service}</strong></p>
+                        <p><span class="text-neutral-400">Thời gian:</span> <strong class="text-white">${time} • Ngày ${formattedDate}</strong></p>
+                        <p><span class="text-neutral-400">Ghi chú:</span> ${bookingObj.note}</p>
+                    `;
+                    card.classList.remove('hidden');
+                    card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+
+                showToast(currentLang === 'vi'
+                    ? (savedId ? 'Đặt lịch thành công! Lịch đã gửi về hệ thống tiệm.' : 'Đặt lịch thành công! Bạn hãy bấm Gửi Zalo để tiệm xác nhận ngay.')
+                    : 'Booking confirmed!');
+            });
+        }
+
+        function copyBookingSummary() {
+            if (!lastBookingText) return;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = lastBookingText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(currentLang === 'vi' ? 'Đã sao chép thông tin lịch hẹn!' : 'Copied booking details!');
+        }
+
+        function updateBookingBadge() {
+            const existing = window.cloudBookings || [];
+            const badge = document.getElementById('booking-count-badge');
+            if (badge) badge.textContent = existing.length;
+        }
+        window.updateBookingBadge = updateBookingBadge;
+
+        // =====================================================================
+        // ADMIN AUTHENTICATION & CMS CONTROLLERS
+        // =====================================================================
+        let isAdminAuthenticated = sessionStorage.getItem('lahuong_admin_auth') === 'true';
+
+        function openAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            const loginBox = document.getElementById('admin-login-box');
+            const dashBox = document.getElementById('admin-dashboard-box');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+
+            if (isAdminAuthenticated) {
+                loginBox.classList.add('hidden');
+                dashBox.classList.remove('hidden');
+                initAdminEditors();
+            } else {
+                loginBox.classList.remove('hidden');
+                dashBox.classList.add('hidden');
+            }
+        }
+        window.openAdminModal = openAdminModal;
+
+        function closeAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+        window.closeAdminModal = closeAdminModal;
+
+        function handleAdminLogin() {
+            const user = document.getElementById('admin-username').value.trim();
+            const pass = document.getElementById('admin-password').value.trim();
+            const errEl = document.getElementById('admin-login-error');
+
+            if (user === 'lahuong_admin' && pass === 'lahuong123') {
+                isAdminAuthenticated = true;
+                sessionStorage.setItem('lahuong_admin_auth', 'true');
+                if (errEl) errEl.classList.add('hidden');
+                document.getElementById('admin-login-box').classList.add('hidden');
+                document.getElementById('admin-dashboard-box').classList.remove('hidden');
+                initAdminEditors();
+                showToast('Đăng nhập quản trị thành công!');
+            } else {
+                if (errEl) errEl.classList.remove('hidden');
+            }
+        }
+        window.handleAdminLogin = handleAdminLogin;
+
+        function logoutAdmin() {
+            isAdminAuthenticated = false;
+            sessionStorage.removeItem('lahuong_admin_auth');
+            document.getElementById('admin-dashboard-box').classList.add('hidden');
+            document.getElementById('admin-login-box').classList.remove('hidden');
+            document.getElementById('admin-password').value = '';
+            showToast('Đã đăng xuất quản trị.');
+        }
+        window.logoutAdmin = logoutAdmin;
+
+        function switchAdminTab(tabName) {
+            document.querySelectorAll('.adm-tab-btn').forEach(btn => {
+                const isTarget = btn.getAttribute('data-admtab') === tabName;
+                btn.className = isTarget
+                    ? 'adm-tab-btn px-4 py-2 rounded-full text-xs font-bold bg-black text-white'
+                    : 'adm-tab-btn px-4 py-2 rounded-full text-xs font-bold bg-neutral-100 text-neutral-600';
+            });
+            document.querySelectorAll('.adm-panel').forEach(panel => {
+                panel.classList.toggle('hidden', panel.id !== `adm-panel-${tabName}`);
+            });
+        }
+        window.switchAdminTab = switchAdminTab;
+
+        function initAdminEditors() {
+            renderAdminBookings();
+            renderAdminGalleryEditor();
+            renderAdminTextFields();
+            loadAdminContactInputs();
+            renderAdminServiceEditor();
+        }
+
+        function renderAdminGalleryEditor() {
+            const box = document.getElementById('admin-gallery-editor-list');
+            if (!box) return;
+            box.innerHTML = GALLERY_ITEMS.map((item, idx) => {
+                const thumb = item.customImg || item.defaultImg;
+                return `
+                    <div class="rounded-2xl border border-black/15 p-4 bg-white space-y-3">
+                        <div class="flex items-center gap-3">
+                            <img src="${thumb}" class="w-14 h-16 rounded-xl object-cover bg-neutral-100 border border-black/10">
+                            <div class="flex-1">
+                                <p class="text-xs font-bold text-black mb-1">Mẫu Tác Phẩm #${idx + 1}</p>
+                                <input type="file" accept="image/*" onchange="uploadGalleryItemImage(event, ${idx})" class="text-[11px] file:py-1 file:px-3 file:rounded-full file:border-0 file:bg-black file:text-white">
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <input id="gal-title-vi-${idx}" type="text" value="${item.title_vi.replace(/"/g, '&quot;')}" placeholder="Tên mẫu mi (Tiếng Việt)" class="w-full px-3 py-2 rounded-xl border border-black/15 text-xs">
+                            <input id="gal-sub-vi-${idx}" type="text" value="${item.sub_vi.replace(/"/g, '&quot;')}" placeholder="Mô tả chất liệu (Tiếng Việt)" class="w-full px-3 py-2 rounded-xl border border-black/15 text-xs">
+                            <button type="button" onclick="saveGalleryItemText(${idx})" class="w-full py-2 rounded-xl bg-neutral-900 text-white text-xs font-semibold hover:bg-black">
+                                Lưu & Dịch Mẫu #${idx + 1}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderAdminTextFields() {
+            const box = document.getElementById('admin-text-fields-container');
+            if (!box) return;
+            const labels = {
+                hero_badge: 'Nhãn nhỏ đầu trang',
+                hero_subtitle: 'Mô tả ngắn dưới poster',
+                hero_cta: 'Nút đặt lịch trang chủ',
+                services_title: 'Tiêu đề trang Dịch Vụ',
+                gallery_title: 'Tiêu đề trang Tác Phẩm',
+                about_title: 'Tiêu đề trang Giới Thiệu',
+                about_desc: 'Đoạn văn Giới Thiệu tiệm',
+                reviews_title: 'Tiêu đề trang Đánh Giá',
+                book_title: 'Tiêu đề trang Đặt Lịch'
+            };
+            box.innerHTML = Object.keys(labels).map(k => `
+                <div>
+                    <label class="block text-xs font-bold text-black mb-1">${labels[k]}</label>
+                    <input data-key="${k}" type="text" value="${(I18N_DICT.vi[k] || '').replace(/"/g, '&quot;')}" class="w-full px-3 py-2.5 rounded-xl border border-black/20 text-xs">
+                </div>
+            `).join('');
+        }
+
+        function renderAdminServiceEditor() {
+            const box = document.getElementById('admin-service-editor-list');
+            if (!box) return;
+            const tiers = [
+                { key: 'specialist', label: 'Bảng Giá Chuyên Viên' },
+                { key: 'master', label: 'Bảng Giá Master La Hương (+100K/bộ)' }
+            ];
+            box.innerHTML = tiers.map(t => `
+                <div class="space-y-3">
+                    <h5 class="text-xs font-bold uppercase tracking-wider text-neutral-500">${t.label}</h5>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        ${SERVICES_DATA[t.key].map((srv, idx) => `
+                            <div class="rounded-2xl border border-black/15 p-4 bg-white space-y-2 text-xs">
+                                <div class="grid grid-cols-2 gap-2">
+                                    <input id="srv-name-vi-${t.key}-${idx}" type="text" value="${srv.name_vi.replace(/"/g, '&quot;')}" placeholder="Tên chất liệu" class="px-2.5 py-2 rounded-lg border border-black/20 font-semibold">
+                                    <input id="srv-price-${t.key}-${idx}" type="text" value="${srv.price.replace(/"/g, '&quot;')}" placeholder="Giá tiền" class="px-2.5 py-2 rounded-lg border border-black/20 font-bold">
+                                </div>
+                                <input id="srv-dur-vi-${t.key}-${idx}" type="text" value="${srv.duration_vi.replace(/"/g, '&quot;')}" placeholder="Thời gian & ghi chú" class="w-full px-2.5 py-2 rounded-lg border border-black/15">
+                                <input id="srv-desc-vi-${t.key}-${idx}" type="text" value="${srv.desc_vi.replace(/"/g, '&quot;')}" placeholder="Mô tả chi tiết" class="w-full px-2.5 py-2 rounded-lg border border-black/15">
+                                <button type="button" onclick="saveAdminService('${t.key}', ${idx})" class="w-full py-2 rounded-lg bg-black text-white font-semibold">
+                                    Lưu & Dịch Sang EN
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 1. Quản lý ảnh bìa & ảnh bộ sưu tập
+        async function adminUploadHeroPoster(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            showToast('Đang tối ưu & tải ảnh bìa lên hệ thống...');
+            try {
+                const compressedDataUrl = await compressImageFile(file, 1400, 0.85);
+                await applyHeroPosterImage(compressedDataUrl);
+                showToast('Đã đồng bộ ảnh bìa mới lên hệ thống!');
+            } catch (err) {
+                showToast('Không thể xử lý ảnh này, vui lòng thử ảnh khác.');
+            }
+        }
+
+        async function adminSaveHeroUrl() {
+            const url = document.getElementById('adm-hero-url').value.trim();
+            if (!url) return;
+            await applyHeroPosterImage(url);
+            showToast('Đã đồng bộ link ảnh bìa!');
+        }
+
+        function applyHeroPosterDom(src) {
+            const posterImg = document.getElementById('hero-poster-img');
+            const posterFallback = document.getElementById('hero-poster-fallback');
+            if (posterImg && src) {
+                posterImg.src = src;
+                posterImg.style.display = 'block';
+            }
+            if (posterFallback && src) posterFallback.classList.add('hidden');
+        }
+        window.applyHeroPosterDom = applyHeroPosterDom;
+
+        async function applyHeroPosterImage(src) {
+            applyHeroPosterDom(src);
+            if (typeof window.cloudSavePoster === 'function') {
+                await window.cloudSavePoster(src);
+            }
+        }
+
+        async function uploadGalleryItemImage(e, idx) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            showToast(`Đang tải ảnh mẫu #${idx + 1} lên hệ thống...`);
+            try {
+                const compressedDataUrl = await compressImageFile(file, 900, 0.8);
+                GALLERY_ITEMS[idx].customImg = compressedDataUrl;
+                await saveCustomCmsState();
+                renderGallery(currentGalleryFilter);
+                renderAdminGalleryEditor();
+                showToast(`Đã đồng bộ ảnh mẫu #${idx + 1}!`);
+            } catch (err) {
+                showToast('Lỗi tải ảnh, vui lòng thử lại.');
+            }
+        }
+
+        async function saveGalleryItemText(idx) {
+            const tVi = document.getElementById(`gal-title-vi-${idx}`).value.trim();
+            const sVi = document.getElementById(`gal-sub-vi-${idx}`).value.trim();
+            showToast(`Đang lưu & dịch mẫu #${idx + 1} sang Tiếng Anh...`);
+            if (tVi) {
+                GALLERY_ITEMS[idx].title_vi = tVi;
+                GALLERY_ITEMS[idx].title_en = await autoTranslateViToEn(tVi);
+            }
+            if (sVi) {
+                GALLERY_ITEMS[idx].sub_vi = sVi;
+                GALLERY_ITEMS[idx].sub_en = await autoTranslateViToEn(sVi);
+            }
+            await saveCustomCmsState();
+            renderGallery(currentGalleryFilter);
+            showToast(`Đã đồng bộ tiêu đề mẫu #${idx + 1} (VI & EN)!`);
+        }
+
+        async function saveAdminTexts() {
+            const btn = document.getElementById('btn-save-texts');
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<span>Đang dịch sang Tiếng Anh & lưu...</span>';
+            }
+            const inputs = document.querySelectorAll('#admin-text-fields-container input[data-key]');
+            for (const inp of inputs) {
+                const k = inp.getAttribute('data-key');
+                const valVi = inp.value.trim();
+                I18N_DICT.vi[k] = valVi;
+                if (valVi) {
+                    I18N_DICT.en[k] = await autoTranslateViToEn(valVi);
+                }
+            }
+            await saveCustomCmsState();
+            setLanguage(currentLang);
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = '<span>Lưu & Tự Động Dịch Sang Tiếng Anh</span>';
+            }
+            showToast('Đã đồng bộ Tiếng Việt & tự động dịch xong bản Tiếng Anh!');
+        }
+
+        function loadAdminContactInputs() {
+            const cfg = window.cachedContactCfg || {};
+            document.getElementById('adm-cfg-phone').value = cfg.phone || '0366328128';
+            document.getElementById('adm-cfg-address').value = cfg.address || '102 Ngõ 72 Nguyễn Chí Thanh, Đống Đa, Hà Nội';
+            document.getElementById('adm-cfg-fb').value = cfg.fb || 'https://www.facebook.com/la.huong.782750';
+            document.getElementById('adm-cfg-tiktok').value = cfg.tiktok || 'https://www.tiktok.com/@noimidep.hanoi';
+        }
+
+        async function saveAdminContact() {
+            const cfg = {
+                phone: document.getElementById('adm-cfg-phone').value.trim(),
+                address: document.getElementById('adm-cfg-address').value.trim(),
+                fb: document.getElementById('adm-cfg-fb').value.trim(),
+                tiktok: document.getElementById('adm-cfg-tiktok').value.trim()
+            };
+            window.cachedContactCfg = cfg;
+            applyCustomContact(cfg);
+            if (typeof window.cloudSaveContact === 'function') {
+                await window.cloudSaveContact(cfg);
+            }
+            showToast('Đã đồng bộ thông tin liên hệ lên toàn hệ thống!');
+        }
+
+        async function saveAdminService(tier, idx) {
+            const nameVi = document.getElementById(`srv-name-vi-${tier}-${idx}`).value.trim();
+            const price = document.getElementById(`srv-price-${tier}-${idx}`).value.trim();
+            const durVi = document.getElementById(`srv-dur-vi-${tier}-${idx}`).value.trim();
+            const descVi = document.getElementById(`srv-desc-vi-${tier}-${idx}`).value.trim();
+
+            showToast('Đang lưu & tự động dịch bảng giá sang Tiếng Anh...');
+            const item = SERVICES_DATA[tier][idx];
+            if (nameVi) {
+                item.name_vi = nameVi;
+                item.name_en = await autoTranslateViToEn(nameVi);
+            }
+            if (price) item.price = price;
+            if (durVi) {
+                item.duration_vi = durVi;
+                item.duration_en = await autoTranslateViToEn(durVi);
+            }
+            if (descVi) {
+                item.desc_vi = descVi;
+                item.desc_en = await autoTranslateViToEn(descVi);
+            }
+
+            await saveCustomCmsState();
+            renderServices(currentTier);
+            showToast('Đã đồng bộ bảng giá & cập nhật cả 2 ngôn ngữ!');
+        }
+
+        async function saveCustomCmsState() {
+            const payload = {
+                i18n: I18N_DICT,
+                services: SERVICES_DATA,
+                gallery: GALLERY_ITEMS.map(g => ({
+                    title_vi: g.title_vi,
+                    title_en: g.title_en,
+                    sub_vi: g.sub_vi,
+                    sub_en: g.sub_en,
+                    customImg: g.customImg || null
+                }))
+            };
+            if (typeof window.cloudSaveCms === 'function') {
+                const ok = await window.cloudSaveCms(payload);
+                if (!ok) {
+                    showToast('Lưu dữ liệu thất bại, vui lòng kiểm tra kết nối mạng.');
+                }
+            }
+        }
+
+        function applyCloudCmsData(parsed) {
+            if (!parsed) return;
+            if (parsed.i18n) {
+                Object.assign(I18N_DICT.vi, parsed.i18n.vi || {});
+                Object.assign(I18N_DICT.en, parsed.i18n.en || {});
+            }
+            if (parsed.services) {
+                Object.assign(SERVICES_DATA, parsed.services);
+            }
+            if (parsed.gallery && Array.isArray(parsed.gallery)) {
+                parsed.gallery.forEach((g, idx) => {
+                    if (GALLERY_ITEMS[idx]) {
+                        GALLERY_ITEMS[idx].title_vi = g.title_vi || GALLERY_ITEMS[idx].title_vi;
+                        GALLERY_ITEMS[idx].title_en = g.title_en || GALLERY_ITEMS[idx].title_en;
+                        GALLERY_ITEMS[idx].sub_vi = g.sub_vi || GALLERY_ITEMS[idx].sub_vi;
+                        GALLERY_ITEMS[idx].sub_en = g.sub_en || GALLERY_ITEMS[idx].sub_en;
+                        if (g.customImg) GALLERY_ITEMS[idx].customImg = g.customImg;
+                    }
+                });
+            }
+            setLanguage(currentLang);
+        }
+        window.applyCloudCmsData = applyCloudCmsData;
+
+        async function resetAllCustomContent() {
+            if (typeof window.cloudResetAll === 'function') {
+                await window.cloudResetAll();
+            }
+            location.reload();
+        }
+
+        function renderAdminBookings() {
+            const listEl = document.getElementById('admin-bookings-list');
+            if (!listEl) return;
+            const existing = window.cloudBookings || [];
+
+            if (existing.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-10 text-neutral-500 text-sm">
+                        Chưa có lịch hẹn nào trên hệ thống trực tuyến.
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = existing.map(b => `
+                <div class="rounded-2xl bg-neutral-50 border border-black/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="space-y-1 text-xs sm:text-sm">
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-black">${b.name}</span>
+                            <span class="text-neutral-500">• ${b.phone}</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${b.specialist.includes('Master') ? 'bg-black text-white' : 'bg-white text-black border border-black/20'}">
+                                ${b.specialist}
+                            </span>
+                        </div>
+                        <p class="font-medium text-black">${b.service}</p>
+                        <p class="text-xs text-neutral-500">Thời gian: <strong>${b.time} - ${b.date}</strong> | Ghi chú: ${b.note}</p>
+                    </div>
+                    <button type="button" onclick="deleteBooking('${b.docId}')" class="self-end sm:self-center px-3 py-1.5 rounded-lg bg-white hover:bg-red-50 text-red-600 border border-red-200 text-xs font-medium transition-colors">
+                        Xóa
+                    </button>
+                </div>
+            `).join('');
+        }
+        window.renderAdminBookings = renderAdminBookings;
+
+        async function deleteBooking(docId) {
+            if (typeof window.cloudDeleteBooking === 'function') {
+                await window.cloudDeleteBooking(docId);
+            }
+            showToast('Đã xóa lịch hẹn khỏi hệ thống.');
+        }
+
+        async function clearAllBookings() {
+            if (typeof window.cloudClearAllBookings === 'function') {
+                await window.cloudClearAllBookings();
+            }
+            showToast('Đã xóa toàn bộ danh sách lịch hẹn.');
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const msgEl = document.getElementById('toast-message');
+            if (msgEl) msgEl.textContent = msg;
+            if (box) {
+                box.classList.remove('hidden');
+                clearTimeout(window.__toastTimer);
+                window.__toastTimer = setTimeout(() => {
+                    box.classList.add('hidden');
+                }, 3200);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenuClose = document.getElementById('mobile-menu-close');
+            const mobileMenuBackdrop = document.getElementById('mobile-menu-backdrop');
+
+            if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMobileDrawer);
+            if (mobileMenuClose) mobileMenuClose.addEventListener('click', closeMobileDrawer);
+            if (mobileMenuBackdrop) mobileMenuBackdrop.addEventListener('click', closeMobileDrawer);
+
+            const dateInput = document.getElementById('booking-date');
+            if (dateInput) {
+                const todayStr = new Date().toISOString().split('T')[0];
+                dateInput.min = todayStr;
+                dateInput.value = todayStr;
+            }
+
+            const posterInput = document.getElementById('poster-upload-input');
+            const posterImg = document.getElementById('hero-poster-img');
+
+            if (posterInput && posterImg) {
+                posterInput.addEventListener('change', async (e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (!file) return;
+                    showToast('Đang nén & tải ảnh bìa lên hệ thống...');
+                    try {
+                        const compressedDataUrl = await compressImageFile(file, 1400, 0.85);
+                        await applyHeroPosterImage(compressedDataUrl);
+                        showToast('Đã cập nhật & đồng bộ ảnh bìa thành công!');
+                    } catch (err) {
+                        showToast('Không thể tải ảnh này, vui lòng thử ảnh khác.');
+                    }
+                });
+            }
+
+            setLanguage('vi');
+            updateBookingBadge();
+            navigateTo('home');
+            if (window.lucide) lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
