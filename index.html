@@ -30,7 +30,6 @@
             color: #0A0A0A;
             overflow-x: hidden;
         }
-        /* Thanh cuộn tinh tế */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -134,7 +133,7 @@
         <a href="https://www.tiktok.com/@noimidep.hanoi" target="_blank" rel="noopener" title="TikTok @noimidep.hanoi" class="h-11 w-11 hover:bg-black hover:text-white text-black transition-colors flex items-center justify-center">
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
         </a>
-        <a href="https://maps.google.com/?q=102+Ngõ+72+Nguyễn+Chí+Thanh,+Đống+ Đa,+Hà+Nội" target="_blank" rel="noopener" title="Bản đồ chỉ đường" class="h-11 w-11 hover:bg-black hover:text-white text-black transition-colors flex items-center justify-center">
+        <a href="https://maps.google.com/?q=102+Ngõ+72+Nguyễn+Chí+Thanh,+Đống+Đa,+Hà+Nội" target="_blank" rel="noopener" title="Bản đồ chỉ đường" class="h-11 w-11 hover:bg-black hover:text-white text-black transition-colors flex items-center justify-center">
             <i data-lucide="map-pin" class="w-4 h-4"></i>
         </a>
     </div>
@@ -149,11 +148,10 @@
         ================================================================== -->
         <section id="page-home" class="page-section">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16 sm:pt-10 sm:pb-24">
-                <!-- Khung Poster Toàn Cảnh (Không bị chữ đè che mẫu) -->
+                <!-- Khung Poster Toàn Cảnh -->
                 <div class="relative rounded-3xl overflow-hidden border border-black/15 bg-neutral-100 shadow-sm">
                     <img id="hero-poster-img" src="image_0d6fc0.jpg" alt="La Hương Eyelash Extension Poster" onerror="this.style.display='none'; document.getElementById('hero-poster-fallback').classList.remove('hidden');" class="w-full h-auto max-h-[78vh] object-cover object-center block">
 
-                    <!-- Giao diện dự phòng thanh lịch nếu chưa có file ảnh cục bộ -->
                     <div id="hero-poster-fallback" class="hidden py-20 sm:py-28 px-6 text-center bg-gradient-to-b from-neutral-100 to-white">
                         <p class="text-[11px] tracking-[0.28em] uppercase text-neutral-500 mb-3">EYELASH EXTENSION & ACADEMY</p>
                         <h1 class="font-serif text-5xl sm:text-7xl font-bold tracking-tight text-black mb-4">La Hương</h1>
@@ -230,7 +228,7 @@
                     <h2 data-i18n="services_title" class="font-serif text-3xl sm:text-5xl font-semibold text-black mb-4">Bảng Giá Chất Liệu Mi & Khóa Học</h2>
                 </div>
 
-                <!-- Thanh chuyển 2 phân mục con: 1. Dịch Vụ Nối Mi | 2. Khóa Học Nối Mi -->
+                <!-- Thanh chuyển 2 phân mục con -->
                 <div class="flex justify-center mb-10">
                     <div class="inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-full bg-neutral-100 border border-black/10">
                         <button id="btn-subtab-lash" type="button" onclick="switchServiceMainTab('lash')" data-i18n="tab_lash_service" class="px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-black text-white transition-all">
@@ -248,7 +246,6 @@
                         ✨ <strong>Lưu ý:</strong> Tiệm nối theo bảng chất liệu sợi mi — <strong>dáng mi nào cũng được, đồng giá như bảng dưới đây</strong>. Bảng giá <strong>Master La Hương sẽ là +100K / bộ mi</strong>.
                     </div>
 
-                    <!-- Nút chọn bảng giá Chuyên Viên vs Master La Hương -->
                     <div class="max-w-2xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
                         <button id="tier-btn-specialist" type="button" onclick="switchPriceTier('specialist')" class="p-4 sm:p-5 rounded-2xl border-2 border-black bg-black text-white text-left transition-all cursor-pointer">
                             <div class="flex items-center justify-between mb-1">
@@ -267,10 +264,8 @@
                         </button>
                     </div>
 
-                    <!-- Lưới Bảng Chất Liệu Mi -->
                     <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10"></div>
 
-                    <!-- Dịch vụ lẻ đi kèm (Tháo mi, Dặm mi, Uốn mi Hàn) -->
                     <div class="rounded-3xl border border-black/15 bg-neutral-50 p-6 sm:p-8">
                         <h3 class="font-serif text-2xl font-semibold text-black mb-5 text-center sm:text-left">Dịch Vụ Chăm Sóc & Uốn Mi</h3>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -301,9 +296,8 @@
                     </div>
                 </div>
 
-                <!-- PHÂN MỤC 2: KHÓA HỌC NỐI MI (3 KHÓA NGƯỜI MỚI + 2 KHÓA NÂNG CAO) -->
+                <!-- PHÂN MỤC 2: KHÓA HỌC NỐI MI -->
                 <div id="subtab-course-content" class="hidden space-y-12">
-                    <!-- Nhóm 1: 3 Khóa Học Cho Người Mới -->
                     <div>
                         <div class="flex items-center gap-3 mb-6">
                             <span class="px-3.5 py-1 rounded-full bg-black text-white text-xs font-bold uppercase tracking-wider">Nhóm 01</span>
@@ -311,7 +305,6 @@
                         </div>
 
                         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                            <!-- Khóa 1: Khóa Tổng Hợp (Nổi bật) -->
                             <div class="lg:col-span-2 rounded-3xl border-2 border-black bg-white p-6 sm:p-8 shadow-lg flex flex-col justify-between">
                                 <div>
                                     <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -351,7 +344,6 @@
                                 </button>
                             </div>
 
-                            <!-- Cột phải: Khóa 2 & Khóa 3 cho người mới -->
                             <div class="flex flex-col gap-6">
                                 <div class="flex-1 rounded-3xl border border-black/15 bg-white p-6 flex flex-col justify-between">
                                     <div>
@@ -388,7 +380,6 @@
                         </div>
                     </div>
 
-                    <!-- Nhóm 2: 2 Khóa Mi Nâng Cao -->
                     <div>
                         <div class="flex items-center gap-3 mb-6">
                             <span class="px-3.5 py-1 rounded-full bg-neutral-200 text-black text-xs font-bold uppercase tracking-wider">Nhóm 02</span>
@@ -436,7 +427,6 @@
                     <p data-i18n="gallery_kicker" class="text-[11px] font-bold tracking-[0.24em] uppercase text-neutral-400 mb-2">BỘ SƯU TẬP TÁC PHẨM</p>
                     <h2 data-i18n="gallery_title" class="font-serif text-3xl sm:text-5xl font-semibold text-black mb-6">Các Dáng Mi Thiết Kế Nổi Bật</h2>
 
-                    <!-- Bộ lọc danh mục tác phẩm -->
                     <div class="flex flex-wrap justify-center gap-2">
                         <button type="button" data-filter="all" onclick="filterGallery('all')" class="gallery-filter-btn px-5 py-2 rounded-full text-xs font-semibold bg-black text-white transition-all">Tất Cả</button>
                         <button type="button" data-filter="douyin" onclick="filterGallery('douyin')" class="gallery-filter-btn px-5 py-2 rounded-full text-xs font-semibold bg-neutral-100 text-neutral-600 hover:text-black transition-all">Mi Trung Hoa / Douyin</button>
@@ -480,7 +470,7 @@
         </section>
 
         <!-- =================================================================
-             5. ĐÁNH GIÁ KHÁCH HÀNG (REVIEWS)
+             5. ĐÁNH GIÁ KHÁCH HÀNG (REVIEWS - ĐỒNG BỘ CMS)
         ================================================================== -->
         <section id="page-reviews" class="page-section hidden">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
@@ -490,31 +480,8 @@
                     <p class="text-sm font-semibold text-black">★★★★★ 4.9 / 5.0 Rating</p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="rounded-3xl border border-black/10 bg-neutral-50 p-7">
-                        <p class="text-sm text-black font-bold mb-3">★★★★★</p>
-                        <p class="text-sm text-neutral-700 leading-relaxed mb-5">
-                            "Mình nối bộ Mi Tơ Thỏ Trung Hoa bên chị La Hương rất nhiều lần rồi. Sợi mi nhẹ tênh như không nối, trụ mi lên sắc nét mà giữ được hơn 5 tuần mới phải đi dặm."
-                        </p>
-                        <p class="text-xs font-bold uppercase tracking-wider text-black">Minh Anh • Hà Nội</p>
-                    </div>
-
-                    <div class="rounded-3xl border border-black/10 bg-neutral-50 p-7">
-                        <p class="text-sm text-black font-bold mb-3">★★★★★</p>
-                        <p class="text-sm text-neutral-700 leading-relaxed mb-5">
-                            "Không gian tiệm sạch sẽ, thơm dễ chịu, các bạn chuyên viên làm cực kỳ nhẹ tay và không hề bị cay mắt. Bảng giá tính theo chất liệu nên chọn dáng thoải mái."
-                        </p>
-                        <p class="text-xs font-bold uppercase tracking-wider text-black">Khánh Linh • Đống Đa</p>
-                    </div>
-
-                    <div class="rounded-3xl border border-black/10 bg-neutral-50 p-7">
-                        <p class="text-sm text-black font-bold mb-3">★★★★★</p>
-                        <p class="text-sm text-neutral-700 leading-relaxed mb-5">
-                            "Mình tốt nghiệp Khóa Tổng Hợp tại La Hương và hiện đã mở tiệm riêng. Cô giáo dạy cực kỳ có tâm, cầm tay chỉ việc từ cách tạo fan đến chụp ảnh giữ khách."
-                        </p>
-                        <p class="text-xs font-bold uppercase tracking-wider text-black">Thu Thảo • Học Viên Khóa Tổng Hợp</p>
-                    </div>
-                </div>
+                <!-- Lưới hiển thị Feedback động (chỉnh được trong Admin) -->
+                <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
             </div>
         </section>
 
@@ -529,7 +496,6 @@
                 </div>
 
                 <form id="booking-form" class="rounded-3xl border border-black/15 bg-white p-6 sm:p-10 shadow-sm space-y-6">
-                    <!-- Chọn Người Thực Hiện -->
                     <div>
                         <label class="block text-xs font-bold uppercase tracking-wider text-black mb-3">1. Chọn Người Thực Hiện</label>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -551,7 +517,6 @@
                         </div>
                     </div>
 
-                    <!-- Chọn Dịch Vụ / Khóa Học -->
                     <div>
                         <label for="service-select" class="block text-xs font-bold uppercase tracking-wider text-black mb-2">2. Chọn Dịch Vụ Nối Mi / Khóa Học</label>
                         <select id="service-select" required class="w-full px-4 py-3.5 rounded-2xl border border-black/20 bg-white text-sm text-black focus:outline-none focus:border-black">
@@ -578,7 +543,6 @@
                         </select>
                     </div>
 
-                    <!-- Ngày & Giờ -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label for="booking-date" class="block text-xs font-bold uppercase tracking-wider text-black mb-2">3. Ngày Hẹn *</label>
@@ -598,7 +562,6 @@
                         </div>
                     </div>
 
-                    <!-- Họ Tên & Số Điện Thoại -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label for="client-name" class="block text-xs font-bold uppercase tracking-wider text-black mb-2">5. Họ & Tên Khách Hàng *</label>
@@ -610,7 +573,6 @@
                         </div>
                     </div>
 
-                    <!-- Ghi Chú Dáng Mi -->
                     <div>
                         <label for="client-note" class="block text-xs font-bold uppercase tracking-wider text-black mb-2">7. Dáng Mi Mong Muốn / Ghi Chú</label>
                         <input id="client-note" type="text" placeholder="Ví dụ: Dáng Douyin tự nhiên, Katun, mắt mèo, hoặc mi hiện tại cần tháo..." class="w-full px-4 py-3.5 rounded-2xl border border-black/20 text-sm text-black focus:outline-none focus:border-black">
@@ -664,7 +626,6 @@
                 <a href="https://zalo.me/0366328128" target="_blank" rel="noopener" class="hover:text-black">Zalo</a>
                 <span>•</span>
                 <a href="https://www.tiktok.com/@noimidep.hanoi" target="_blank" rel="noopener" class="hover:text-black">TikTok</a>
-                <!-- Biểu tượng ổ khóa kín đáo mở Bảng Quản Trị -->
                 <button type="button" onclick="openAdminModal()" title="Quản trị hệ thống" class="ml-2 p-2 rounded-full text-neutral-400 hover:text-black hover:bg-black/5 transition-colors">
                     <i data-lucide="lock" class="w-3.5 h-3.5"></i>
                 </button>
@@ -677,7 +638,6 @@
     ====================================================================== -->
     <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl border border-black/15 w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-            <!-- Header Modal -->
             <div class="px-6 py-4 border-b border-black/10 flex items-center justify-between bg-neutral-50">
                 <div class="flex items-center gap-2">
                     <i data-lucide="shield-check" class="w-5 h-5 text-black"></i>
@@ -707,7 +667,6 @@
 
             <!-- Giao diện Bảng Điều Khiển sau khi đăng nhập -->
             <div id="admin-dashboard-box" class="hidden flex-1 flex flex-col overflow-hidden">
-                <!-- Tabs Quản Trị -->
                 <div class="px-6 py-3 border-b border-black/10 flex flex-wrap items-center justify-between gap-2 bg-white">
                     <div class="flex flex-wrap gap-1.5">
                         <button type="button" data-admtab="bookings" onclick="switchAdminTab('bookings')" class="adm-tab-btn px-4 py-2 rounded-full text-xs font-bold bg-black text-white">
@@ -717,7 +676,7 @@
                             Thay Ảnh Bìa & Tác Phẩm
                         </button>
                         <button type="button" data-admtab="texts" onclick="switchAdminTab('texts')" class="adm-tab-btn px-4 py-2 rounded-full text-xs font-bold bg-neutral-100 text-neutral-600">
-                            Sửa Chữ (Tự Dịch EN)
+                            Sửa Chữ & Feedback
                         </button>
                         <button type="button" data-admtab="prices" onclick="switchAdminTab('prices')" class="adm-tab-btn px-4 py-2 rounded-full text-xs font-bold bg-neutral-100 text-neutral-600">
                             Bảng Giá & Liên Hệ
@@ -729,7 +688,6 @@
                     </button>
                 </div>
 
-                <!-- Nội dung từng Tab Quản Trị -->
                 <div class="p-6 overflow-y-auto flex-1 space-y-6">
                     <!-- Tab 1: Danh sách lịch hẹn -->
                     <div id="adm-panel-bookings" class="adm-panel space-y-4">
@@ -761,15 +719,29 @@
                         </div>
                     </div>
 
-                    <!-- Tab 3: Sửa văn bản (Tự dịch sang tiếng Anh) -->
-                    <div id="adm-panel-texts" class="adm-panel hidden space-y-4">
-                        <div class="rounded-xl bg-neutral-100 p-3.5 text-xs text-neutral-700">
-                            💡 Chỉ cần nhập nội dung bằng <strong>Tiếng Việt</strong>, hệ thống sẽ tự động dịch sang <strong>Tiếng Anh</strong> khi bấm Lưu.
+                    <!-- Tab 3: Sửa văn bản & Feedback khách hàng (Tự dịch sang tiếng Anh) -->
+                    <div id="adm-panel-texts" class="adm-panel hidden space-y-8">
+                        <div class="space-y-4">
+                            <div class="rounded-xl bg-neutral-100 p-3.5 text-xs text-neutral-700">
+                                💡 Chỉ cần nhập nội dung bằng <strong>Tiếng Việt</strong>, hệ thống sẽ tự động dịch sang <strong>Tiếng Anh</strong> khi bấm Lưu.
+                            </div>
+                            <h4 class="font-bold text-sm text-black">1. Tiêu Đề & Lời Giới Thiệu Các Trang</h4>
+                            <div id="admin-text-fields-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+                            <button id="btn-save-texts" type="button" onclick="saveAdminTexts()" class="px-6 py-3 rounded-full bg-black text-white text-xs font-bold uppercase tracking-wider">
+                                <span>Lưu Chữ & Tự Động Dịch Sang Tiếng Anh</span>
+                            </button>
                         </div>
-                        <div id="admin-text-fields-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
-                        <button id="btn-save-texts" type="button" onclick="saveAdminTexts()" class="px-6 py-3 rounded-full bg-black text-white text-xs font-bold uppercase tracking-wider">
-                            <span>Lưu & Tự Động Dịch Sang Tiếng Anh</span>
-                        </button>
+
+                        <!-- Phần Chỉnh Sửa Đánh Giá / Feedback Khách Hàng -->
+                        <div class="pt-6 border-t border-black/10 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-bold text-sm text-black">2. Chỉnh Sửa / Thêm Đánh Giá Khách Hàng (Feedback)</h4>
+                                <button type="button" onclick="addAdminReviewCard()" class="px-3.5 py-1.5 rounded-full bg-neutral-900 text-white text-xs font-semibold hover:bg-black">
+                                    + Thêm Feedback Mới
+                                </button>
+                            </div>
+                            <div id="admin-reviews-editor-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                        </div>
                     </div>
 
                     <!-- Tab 4: Sửa thông tin liên hệ & Bảng giá -->
@@ -883,7 +855,7 @@
                 console.warn("Bookings listener warning:", error.message);
             });
 
-            // Lắng nghe thời gian thực: Nội dung CMS (Chữ, Giá, Gallery)
+            // Lắng nghe thời gian thực: Nội dung CMS (Chữ, Giá, Gallery, Reviews)
             const cmsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'cms', 'main_content');
             onSnapshot(cmsDocRef, (docSnap) => {
                 if (docSnap.exists() && typeof window.applyCloudCmsData === 'function') {
@@ -1007,7 +979,6 @@
         window.cloudBookings = window.cloudBookings || [];
         window.cachedContactCfg = {};
 
-        // Dịch tự động Tiếng Việt -> Tiếng Anh
         async function autoTranslateViToEn(text) {
             if (!text || typeof text !== 'string') return '';
             const trimmed = text.trim();
@@ -1026,7 +997,6 @@
             }
         }
 
-        // Áp dụng thông tin liên hệ tùy chỉnh lên toàn trang
         function applyCustomContact(cfg) {
             if (!cfg) return;
             window.cachedContactCfg = cfg;
@@ -1061,7 +1031,6 @@
         }
         window.applyCustomContact = applyCustomContact;
 
-        // Nén ảnh tự động trước khi lưu lên Cloud
         function compressImageFile(file, maxWidth = 1280, quality = 0.82) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
@@ -1089,7 +1058,6 @@
             });
         }
 
-        // Từ điển song ngữ Việt - Anh
         const I18N_DICT = {
             vi: {
                 nav_home: 'Trang Chủ',
@@ -1151,7 +1119,6 @@
             }
         };
 
-        // Bảng giá chất liệu mi (Đồng giá mọi dáng mi, Master +100K/bộ)
         const SERVICES_DATA = {
             specialist: [
                 {
@@ -1267,7 +1234,6 @@
             ]
         };
 
-        // Bộ sưu tập tác phẩm
         const GALLERY_ITEMS = [
             {
                 category: 'douyin',
@@ -1319,15 +1285,66 @@
             }
         ];
 
+        // Dữ liệu Đánh Giá Khách Hàng (Hỗ trợ cả ảnh chụp feedback & chữ)
+        let REVIEWS_DATA = [
+            {
+                stars: 5,
+                text_vi: 'Mình nối bộ Mi Tơ Thỏ Trung Hoa bên chị La Hương rất nhiều lần rồi. Sợi mi nhẹ tênh như không nối, trụ mi lên sắc nét mà giữ được hơn 5 tuần mới phải đi dặm.',
+                text_en: 'I have gotten the Douyin Cashmere set from La Huong many times. The lashes feel weightless, the spikes look super crisp, and they last over 5 weeks before a refill.',
+                author_vi: 'Minh Anh • Hà Nội',
+                author_en: 'Minh Anh • Hanoi'
+            },
+            {
+                stars: 5,
+                text_vi: 'Không gian tiệm sạch sẽ, thơm dễ chịu, các bạn chuyên viên làm cực kỳ nhẹ tay và không hề bị cay mắt. Bảng giá tính theo chất liệu nên chọn dáng thoải mái.',
+                text_en: 'Clean, relaxing studio space and super gentle stylists with zero eye irritation. Pricing is based on lash fiber material so you can freely choose any style.',
+                author_vi: 'Khánh Linh • Đống Đa',
+                author_en: 'Khanh Linh • Dong Da'
+            },
+            {
+                stars: 5,
+                text_vi: 'Mình tốt nghiệp Khóa Tổng Hợp tại La Hương và hiện đã mở tiệm riêng. Cô giáo dạy cực kỳ có tâm, cầm tay chỉ việc từ cách tạo fan đến chụp ảnh giữ khách.',
+                text_en: 'I graduated from the Comprehensive Course at La Huong and now run my own lash studio. Dedicated hands-on mentorship from fan making to client photography.',
+                author_vi: 'Thu Thảo • Học Viên Khóa Tổng Hợp',
+                author_en: 'Thu Thao • Comprehensive Course Graduate'
+            }
+        ];
+
+        function renderReviews() {
+            const grid = document.getElementById('reviews-grid');
+            if (!grid) return;
+            grid.innerHTML = REVIEWS_DATA.map(rev => {
+                const starsStr = '★'.repeat(rev.stars || 5) + '☆'.repeat(Math.max(0, 5 - (rev.stars || 5)));
+                const text = currentLang === 'vi' ? (rev.text_vi || '') : (rev.text_en || rev.text_vi || '');
+                const author = currentLang === 'vi' ? (rev.author_vi || '') : (rev.author_en || rev.author_vi || '');
+                const imgHtml = rev.img
+                    ? `<div class="mb-4 rounded-2xl overflow-hidden border border-black/10 bg-white"><img src="${rev.img}" alt="Feedback khách hàng La Hương" class="w-full h-auto max-h-80 object-cover block"></div>`
+                    : '';
+                const textHtml = text
+                    ? `<p class="text-sm text-neutral-700 leading-relaxed mb-5">"${text}"</p>`
+                    : '';
+                return `
+                    <div class="rounded-3xl border border-black/10 bg-neutral-50 p-6 sm:p-7 flex flex-col justify-between">
+                        <div>
+                            <p class="text-sm text-black font-bold mb-3 tracking-wider">${starsStr}</p>
+                            ${imgHtml}
+                            ${textHtml}
+                        </div>
+                        <p class="text-xs font-bold uppercase tracking-wider text-black mt-2">${author}</p>
+                    </div>
+                `;
+            }).join('');
+        }
+        window.renderReviews = renderReviews;
+
         function setLanguage(lang) {
             currentLang = lang === 'en' ? 'en' : 'vi';
             document.documentElement.lang = currentLang;
 
-            const dict = I18N_DICT[currentLang] || I18N_DICT.vi;
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
-                if (dict[key]) {
-                    el.textContent = dict[key];
+                if (I18N_DICT[currentLang] && I18N_DICT[currentLang][key]) {
+                    el.textContent = I18N_DICT[currentLang][key];
                 }
             });
 
@@ -1344,6 +1361,7 @@
 
             renderServices(currentTier);
             renderGallery(currentGalleryFilter);
+            renderReviews();
         }
         window.setLanguage = setLanguage;
 
@@ -1681,6 +1699,7 @@
             renderAdminBookings();
             renderAdminGalleryEditor();
             renderAdminTextFields();
+            renderAdminReviewsEditor();
             loadAdminContactInputs();
             renderAdminServiceEditor();
         }
@@ -1733,6 +1752,121 @@
             `).join('');
         }
 
+        // Trình chỉnh sửa Feedback khách hàng trong Admin (Hỗ trợ up ảnh chụp feedback hoặc nhập chữ)
+        function renderAdminReviewsEditor() {
+            const box = document.getElementById('admin-reviews-editor-list');
+            if (!box) return;
+            box.innerHTML = REVIEWS_DATA.map((rev, idx) => `
+                <div class="rounded-2xl border border-black/15 p-4 bg-neutral-50 space-y-2.5 text-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-black">Feedback #${idx + 1}</span>
+                        <div class="flex items-center gap-2">
+                            <select id="rev-stars-${idx}" class="px-2 py-1 rounded-lg border border-black/20 bg-white font-bold">
+                                <option value="5" ${rev.stars === 5 ? 'selected' : ''}>5 ★</option>
+                                <option value="4" ${rev.stars === 4 ? 'selected' : ''}>4 ★</option>
+                            </select>
+                            <button type="button" onclick="deleteAdminReviewCard(${idx})" class="px-2 py-1 rounded-lg text-red-600 hover:bg-red-100 font-semibold">Xóa</button>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl border border-black/10 bg-white p-2.5 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-semibold text-neutral-600">Ảnh chụp Feedback / Ảnh khách:</span>
+                            ${rev.img ? `<button type="button" onclick="removeAdminReviewImage(${idx})" class="text-[11px] text-red-600 hover:underline">Gỡ ảnh</button>` : ''}
+                        </div>
+                        ${rev.img ? `<img src="${rev.img}" class="w-full h-36 object-cover rounded-lg border border-black/10">` : ''}
+                        <input type="file" accept="image/*" onchange="uploadAdminReviewImage(event, ${idx})" class="w-full text-[11px] file:mr-2 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:bg-black file:text-white file:font-semibold">
+                    </div>
+
+                    <input id="rev-author-vi-${idx}" type="text" value="${(rev.author_vi || '').replace(/"/g, '&quot;')}" placeholder="Tên khách (VD: Minh Anh • Hà Nội)" class="w-full px-3 py-2 rounded-xl border border-black/20 bg-white font-semibold">
+                    <textarea id="rev-text-vi-${idx}" rows="2" placeholder="Lời nhận xét (có thể để trống nếu chỉ up ảnh)..." class="w-full px-3 py-2 rounded-xl border border-black/20 bg-white">${rev.text_vi || ''}</textarea>
+                    <button type="button" onclick="saveAdminReviewCard(${idx})" class="w-full py-2 rounded-xl bg-black text-white font-semibold hover:bg-neutral-800">
+                        Lưu Feedback #${idx + 1}
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        async function uploadAdminReviewImage(e, idx) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            showToast(`Đang tải ảnh Feedback #${idx + 1}...`);
+            try {
+                const compressedDataUrl = await compressImageFile(file, 900, 0.82);
+                REVIEWS_DATA[idx].img = compressedDataUrl;
+                await saveCustomCmsState();
+                renderReviews();
+                renderAdminReviewsEditor();
+                showToast(`Đã lưu ảnh Feedback #${idx + 1}!`);
+            } catch (err) {
+                showToast('Không thể tải ảnh này, vui lòng thử ảnh khác.');
+            }
+        }
+
+        async function removeAdminReviewImage(idx) {
+            delete REVIEWS_DATA[idx].img;
+            await saveCustomCmsState();
+            renderReviews();
+            renderAdminReviewsEditor();
+            showToast(`Đã gỡ ảnh khỏi Feedback #${idx + 1}.`);
+        }
+
+        async function saveAdminReviewCard(idx) {
+            const stars = parseInt(document.getElementById(`rev-stars-${idx}`).value, 10) || 5;
+            const authorVi = document.getElementById(`rev-author-vi-${idx}`).value.trim();
+            const textVi = document.getElementById(`rev-text-vi-${idx}`).value.trim();
+            const hasImg = Boolean(REVIEWS_DATA[idx] && REVIEWS_DATA[idx].img);
+
+            if (!hasImg && !textVi) {
+                showToast('Vui lòng tải ảnh feedback hoặc nhập lời nhận xét!');
+                return;
+            }
+
+            showToast(`Đang lưu & đồng bộ Feedback #${idx + 1}...`);
+            const finalAuthorVi = authorVi || 'Khách Hàng La Hương';
+            const authorEn = await autoTranslateViToEn(finalAuthorVi);
+            const textEn = textVi ? await autoTranslateViToEn(textVi) : '';
+
+            REVIEWS_DATA[idx] = {
+                ...REVIEWS_DATA[idx],
+                stars,
+                author_vi: finalAuthorVi,
+                author_en: authorEn,
+                text_vi: textVi,
+                text_en: textEn
+            };
+
+            await saveCustomCmsState();
+            renderReviews();
+            showToast(`Đã đồng bộ Feedback #${idx + 1}!`);
+        }
+
+        async function addAdminReviewCard() {
+            REVIEWS_DATA.push({
+                stars: 5,
+                author_vi: 'Khách Hàng Thân Thiết',
+                author_en: 'Valued Client',
+                text_vi: '',
+                text_en: ''
+            });
+            await saveCustomCmsState();
+            renderReviews();
+            renderAdminReviewsEditor();
+            showToast('Đã thêm thẻ Feedback mới — bạn có thể chọn ảnh up lên ngay!');
+        }
+
+        async function deleteAdminReviewCard(idx) {
+            if (REVIEWS_DATA.length <= 1) {
+                showToast('Cần giữ lại ít nhất 1 đánh giá trên trang.');
+                return;
+            }
+            REVIEWS_DATA.splice(idx, 1);
+            await saveCustomCmsState();
+            renderReviews();
+            renderAdminReviewsEditor();
+            showToast('Đã xóa Feedback.');
+        }
+
         function renderAdminServiceEditor() {
             const box = document.getElementById('admin-service-editor-list');
             if (!box) return;
@@ -1762,7 +1896,6 @@
             `).join('');
         }
 
-        // 1. Quản lý ảnh bìa & ảnh bộ sưu tập
         async function adminUploadHeroPoster(e) {
             const file = e.target.files && e.target.files[0];
             if (!file) return;
@@ -1853,7 +1986,7 @@
             setLanguage(currentLang);
             if (btn) {
                 btn.disabled = false;
-                btn.innerHTML = '<span>Lưu & Tự Động Dịch Sang Tiếng Anh</span>';
+                btn.innerHTML = '<span>Lưu Chữ & Tự Động Dịch Sang Tiếng Anh</span>';
             }
             showToast('Đã đồng bộ Tiếng Việt & tự động dịch xong bản Tiếng Anh!');
         }
@@ -1912,6 +2045,7 @@
             const payload = {
                 i18n: I18N_DICT,
                 services: SERVICES_DATA,
+                reviews: REVIEWS_DATA,
                 gallery: GALLERY_ITEMS.map(g => ({
                     title_vi: g.title_vi,
                     title_en: g.title_en,
@@ -1936,6 +2070,9 @@
             }
             if (parsed.services) {
                 Object.assign(SERVICES_DATA, parsed.services);
+            }
+            if (parsed.reviews && Array.isArray(parsed.reviews)) {
+                REVIEWS_DATA = parsed.reviews;
             }
             if (parsed.gallery && Array.isArray(parsed.gallery)) {
                 parsed.gallery.forEach((g, idx) => {
